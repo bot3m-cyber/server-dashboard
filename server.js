@@ -747,6 +747,21 @@ app.post('/api/servers', api(async (req) => {
   return { id: p.id, job };
 }));
 
+// Kurzer Status aller eigenen Server für die Auswahl im Menü und die Info-Leiste
+app.get('/api/servers/status', api(async (req) => {
+  const selected = HOSTED ? ctx.id() : config.activeId();
+  const list = await Promise.all(config.listFor(req.user || null).map(async (p) => {
+    const inst = mcRegistry.get(p.id);
+    const running = inst.state === 'läuft';
+    return {
+      id: p.id, name: p.name, active: p.id === selected, state: inst.state, crashed: inst.state === 'aus' && !!inst.lastCrash,
+      players: running ? inst.players.size : 0, maxPlayers: running ? inst.maxPlayers : null,
+      tps: running && inst.tps ? inst.tps.tps : null, memMb: running ? await inst.stats() : null,
+    };
+  }));
+  return { hosted: HOSTED, servers: list };
+}));
+
 app.post('/api/servers/activate', api(async (req) => {
   const id = String(req.body?.id || '');
   const p = config.list().find((s) => s.id === id);

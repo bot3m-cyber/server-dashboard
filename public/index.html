@@ -29,8 +29,9 @@
 
   <nav class="tabs" id="tabs" aria-label="Bereiche">
     <div class="server-switch" id="serverSwitchBox" hidden>
-      <label for="serverSwitch">Server</label>
-      <select id="serverSwitch" data-no-i18n></select>
+      <span class="server-switch-label" id="serverSwitchLabel">Server</span>
+      <button type="button" id="serverSwitch" aria-haspopup="true" aria-expanded="false" aria-describedby="serverSwitchLabel"></button>
+      <ul id="serverSwitchList" hidden></ul>
       <p class="muted small" id="serverSwitchHint" hidden>Zum Wechseln erst den Server stoppen.</p>
     </div>
     <div class="nav-label">Dieser Server</div>
@@ -936,6 +937,7 @@
   <script src="hosted.js"></script>
   <script src="system.js"></script>
   <script src="packs.js"></script>
+  <script src="serverstatus.js"></script>
   <script src="servericon.js"></script>
 </body>
 </html>

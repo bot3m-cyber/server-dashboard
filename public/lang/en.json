@@ -1942,6 +1942,15 @@
   "Gilt für das Dashboard, nicht für einen einzelnen Server.": "Applies to the dashboard, not to a single server.",
   "Nur für den oben links im Menü gewählten Server.": "Only for the server selected at the top left of the menu.",
   "Die Whitelist schaltest du unter „Server-Einstellungen“ ein.": "You switch the whitelist on under “Server settings”.",
-  "Plugin hinzufügen": "Add plugin"
+  "Plugin hinzufügen": "Add plugin",
+  "Alle Server": "All servers",
+  "abgestürzt": "crashed",
+  "startet": "starting",
+  "stoppt": "stopping",
+  "aus": "off",
+  "Ausgewählter Server": "Selected server",
+  "Zu diesem Server wechseln": "Switch to this server",
+  "{0} / {1} Spieler": "{0} / {1} players",
+  "{0} Spieler": "{0} players"
  }
 }

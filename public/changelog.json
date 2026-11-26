@@ -1,5 +1,17 @@
 [
  {
+  "version": "1.5.1",
+  "date": "2026-11-26",
+  "de": [
+   "Statuspunkt bei der Server-Auswahl: grün läuft, gelb startet oder stoppt, rot abgestürzt, grau aus.",
+   "Karte „Alle Server“ in der Info-Leiste mit Status, Spielern, TPS und Arbeitsspeicher."
+  ],
+  "en": [
+   "Status dot in the server selector: green running, yellow starting or stopping, red crashed, grey off.",
+   "“All servers” card in the info bar with status, players, TPS and memory."
+  ]
+ },
+ {
   "version": "1.5.0",
   "date": "2026-11-26",
   "de": [

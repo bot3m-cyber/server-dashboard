@@ -225,7 +225,7 @@ function paletteActions() {
     { icon: 'ℹ', label: 'Info: Freund verbindet sich mit PC (Java)', ok: true, run: () => openInfo('java') },
     { icon: 'ℹ', label: 'Info: Freunde verbinden sich mit Bedrock (Handy, Switch, Xbox, PlayStation)', ok: true, run: () => openInfo('bedrock') },
   ];
-  for (const b of $$('#tabs button:not([hidden])')) acts.push({ icon: '➜', label: `Gehe zu: ${b.textContent.trim()}`, ok: true, run: () => showTab(b.dataset.tab) });
+  for (const b of $$('#tabs button[data-tab]:not([hidden])')) acts.push({ icon: '➜', label: `Gehe zu: ${b.textContent.trim()}`, ok: true, run: () => showTab(b.dataset.tab) });
   return acts.filter((a) => a.ok);
 }
 

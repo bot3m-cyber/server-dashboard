@@ -44,7 +44,7 @@ function renderRail() {
   const tips = RAIL_TIPS[tab] || RAIL_TIPS.home;
   const tip = tips[Math.floor(Date.now() / 15000) % tips.length];
   const mem = typeof homeInfo !== 'undefined' ? homeInfo.memMb : null;
-  const sig = JSON.stringify([s.state, s.crashed, s.readyAt && Math.floor((Date.now() - s.readyAt) / 1000), players, s.maxPlayers, s.tps?.tps, mem, act.map((a) => a.t), lines.length && lines[lines.length - 1], tab, tip, !!state.job?.running]);
+  const sig = JSON.stringify([s.state, s.crashed, s.readyAt && Math.floor((Date.now() - s.readyAt) / 1000), players, s.maxPlayers, s.tps?.tps, mem, act.map((a) => a.t), lines.length && lines[lines.length - 1], tab, tip, !!state.job?.running, typeof SRVSTAT !== 'undefined' ? SRVSTAT.sig : '']);
   if (sig === RAIL.sig) return;
   RAIL.sig = sig;
 
@@ -58,6 +58,9 @@ function renderRail() {
       railStat('Spieler', running ? `${players.length}${s.maxPlayers ? ` / ${s.maxPlayers}` : ''}` : '–'),
       railStat('TPS', running && s.tps ? s.tps.tps.toFixed(1).replace('.', I18N.dec) : '–'),
       railStat('RAM', mem && s.state !== 'aus' ? `${(mem / 1024).toFixed(1).replace('.', I18N.dec)} GB` : '–'))));
+
+  const all = typeof allServersCard === 'function' ? allServersCard() : null;
+  if (all) cards.push(all);
 
   cards.push(railCard(`Spieler online${running ? ` (${players.length})` : ''}`,
     el('div', { class: 'rail-players' }, ...(running && players.length ? players.slice(0, 12).map((n) => el('span', { class: 'rail-player', title: n }, head(n, 26), n))

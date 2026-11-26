@@ -815,8 +815,26 @@ html.i18n-loading body { visibility: hidden; }
 
 /* Server-Auswahl oben im Menü */
 .server-switch { padding: 0 4px 6px; }
-.server-switch label { display: block; padding: 0 6px 4px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.server-switch select { width: 100%; border-color: var(--accent); background: rgb(var(--accent-rgb) / .1); }
-.server-switch option { background: var(--panel); color: var(--text); }
+.server-switch-label { display: block; padding: 0 6px 4px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tabs .server-switch button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; background: transparent; color: var(--text); white-space: nowrap; box-shadow: none; }
+.tabs .server-switch #serverSwitch { border-color: var(--accent); background: rgb(var(--accent-rgb) / .1); }
+.tabs .server-switch button:disabled { opacity: .5; cursor: default; }
+.tabs .server-switch ul button.current { background: rgb(var(--accent-rgb) / .14); }
+.server-switch ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
 .server-switch p { margin: 4px 6px 0; }
+.srv-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.srv-caret { margin-left: auto; color: var(--muted); }
+/* Statuspunkt: grün läuft, gelb startet oder stoppt, rot abgestürzt, grau aus */
+.sdot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: #7d8794; }
+.sdot.on { background: #3fbf5f; box-shadow: 0 0 0 3px #3fbf5f33; }
+.sdot.busy { background: #e6b83c; }
+.sdot.crashed { background: #e5534b; box-shadow: 0 0 0 3px #e5534b33; }
+/* Karte „Alle Server“ in der Info-Leiste */
+.srv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.srv-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 5px 6px; color: var(--text); cursor: pointer; }
+.srv-row:hover:not(:disabled) { border-color: var(--border); }
+.srv-row.current { border-color: var(--accent); background: rgb(var(--accent-rgb) / .1); cursor: default; }
+.srv-row:disabled { opacity: .55; cursor: default; }
+.srv-text { display: flex; flex-direction: column; min-width: 0; }
+.srv-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 960px) { .tabs .server-switch { flex: none; } }
