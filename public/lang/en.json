@@ -1884,6 +1884,27 @@
   "Nur Java-Packs lassen sich konvertieren.": "Only Java packs can be converted.",
   "Bitte eine Adresse wie http://meine-domain.de:3000 angeben (ohne Pfad).": "Please enter an address like http://my-domain.com:3000 (without a path).",
   "Diese Datei gibt es nicht.": "This file does not exist.",
-  "Geyser nutzt nur die neue Verbindungsart (transport: nethernet). Ob BedrockConnect damit auf der Switch verbinden kann, ist nicht geprüft. Klappt es nicht, setze in Geysers config.yml transport auf both und trage bei webrtc-port einen zweiten UDP-Port ein.": "Geyser only uses the new connection method (transport: nethernet). Whether BedrockConnect can connect with it on the Switch has not been checked. If it does not work, set transport to both in Geyser's config.yml and enter a second UDP port for webrtc-port."
+  "Geyser nutzt nur die neue Verbindungsart (transport: nethernet). Ob BedrockConnect damit auf der Switch verbinden kann, ist nicht geprüft. Klappt es nicht, setze in Geysers config.yml transport auf both und trage bei webrtc-port einen zweiten UDP-Port ein.": "Geyser only uses the new connection method (transport: nethernet). Whether BedrockConnect can connect with it on the Switch has not been checked. If it does not work, set transport to both in Geyser's config.yml and enter a second UDP port for webrtc-port.",
+  "Wurde das Dashboard gerade aktualisiert? Dann bitte einmal neu starten.": "Was the dashboard just updated? Then please restart it once.",
+  "Erneut versuchen": "Try again",
+  "Was ist neu?": "What’s new?",
+  "Die Liste konnte nicht geladen werden.": "The list could not be loaded.",
+  "Version des Dashboards. Klicken zeigt, was neu ist.": "Dashboard version. Click to see what’s new.",
+  "Version des Dashboards. Klicken zeigt, was neu ist. Stand {0}": "Dashboard version. Click to see what’s new. State {0}",
+  "Resource Packs suchen (leer lassen zum Durchstöbern) …": "Search resource packs (leave empty to browse) …",
+  "Resource Packs suchen": "Search resource packs",
+  "Mehr anzeigen": "Show more",
+  "Suche …": "Searching …",
+  "{0} Treffer (Modrinth)": "{0} results (Modrinth)",
+  "Auch Packs zeigen, die nicht für meine Minecraft-Version gemeldet sind": "Also show packs not reported for my Minecraft version",
+  "Nach dem Herunterladen für Bedrock-Spieler konvertieren (nur Texturen)": "Convert for Bedrock players after downloading (textures only)",
+  "Packs suchen und herunterladen": "Search and download packs",
+  "Quelle ist Modrinth. Dort gibt es Java-Packs. Für Bedrock-Spieler wandelt das Dashboard die Texturen um; fertige Bedrock-Packs lädst du unten als Datei hoch.": "The source is Modrinth, which offers Java packs. For Bedrock players the dashboard converts the textures; upload ready-made Bedrock packs as a file below.",
+  "Einschalten, um Packs zu suchen, herunterzuladen und zu verwalten.": "Switch on to search, download and manage packs.",
+  "Resource Pack herunterladen": "Download resource pack",
+  "Modrinth bietet für dieses Pack keine passende ZIP-Datei an.": "Modrinth offers no suitable ZIP file for this pack.",
+  "Das ist kein Resource Pack.": "This is not a resource pack.",
+  "Hinweis: Für Minecraft {0} gibt es keine eigene Version. Die neueste wurde geladen.": "Note: there is no version for Minecraft {0}. The newest one was downloaded.",
+  "Fertig. Jetzt in der Liste aktivieren.": "Done. Now enable it in the list."
  }
 }

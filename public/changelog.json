@@ -1,0 +1,66 @@
+[
+ {
+  "version": "1.3.0",
+  "date": "2026-11-26",
+  "de": [
+   "Resource-Pack-Suche: Packs von Modrinth direkt in der Pack-Verwaltung suchen und herunterladen.",
+   "„Was ist neu?“ unten in der Anleitung; ein Klick auf die Versionsnummer führt dorthin.",
+   "Vor einem Update zeigt die Update-Karte die Neuerungen in verständlichen Sätzen.",
+   "Fehler behoben: Die Karte „Resource Packs“ konnte nach dem Neuladen leer bleiben."
+  ],
+  "en": [
+   "Resource pack search: find and download packs from Modrinth right in the pack manager.",
+   "“What’s new?” at the bottom of the guide; clicking the version number takes you there.",
+   "Before an update, the update card shows what is new in plain sentences.",
+   "Fixed: the “Resource packs” card could stay empty after reloading."
+  ]
+ },
+ {
+  "version": "1.2.0",
+  "date": "2026-11-26",
+  "de": [
+   "„Force Global Resources“ mit Pack-Verwaltung: hochladen, aktivieren, Reihenfolge ändern, Java nach Bedrock konvertieren.",
+   "„Java Health Regeneration“ im Reiter Bedrock."
+  ],
+  "en": [
+   "“Force Global Resources” with pack manager: upload, enable, reorder, convert Java to Bedrock.",
+   "“Java Health Regeneration” in the Bedrock tab."
+  ]
+ },
+ {
+  "version": "1.1.1",
+  "date": "2026-10-22",
+  "de": [
+   "Impressum und Datenschutz öffnen sich direkt im Dashboard.",
+   "Hinweis „Neustart nötig“, wenn nach einem Update noch der alte Stand läuft.",
+   "Fehler behoben: Die Rechtstexte fehlten nach manchen Updates."
+  ],
+  "en": [
+   "Legal notice and privacy policy open inside the dashboard.",
+   "“Restart needed” notice when the old version is still running after an update.",
+   "Fixed: the legal texts were missing after some updates."
+  ]
+ },
+ {
+  "version": "1.1.0",
+  "date": "2026-10-22",
+  "de": [
+   "Versionsnummer unten im Menü, mit Hinweis bei verfügbarem Update."
+  ],
+  "en": [
+   "Version number at the bottom of the menu, with a notice when an update is available."
+  ]
+ },
+ {
+  "version": "1.0.0",
+  "date": "2026-10-20",
+  "de": [
+   "Erste Fassung: Server einrichten und verwalten, Mods und Plugins, Bedrock-Support, Backups, Spieler, Zeitpläne, Cloud-Sicherung.",
+   "Mehrbenutzer-Modus, Netzwerk und HTTPS, Update im Dashboard, Deutsch und Englisch, Impressum und Datenschutz."
+  ],
+  "en": [
+   "First release: set up and manage servers, mods and plugins, Bedrock support, backups, players, schedules, cloud backup.",
+   "Multi-user mode, network and HTTPS, in-dashboard updates, German and English, legal notice and privacy policy."
+  ]
+ }
+]

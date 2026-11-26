@@ -292,7 +292,7 @@ function updateCard(d, up) {
   const status = up.error
     ? el('div', { class: 'banner warn' }, `Die letzte Prüfung hat nicht geklappt: ${up.error}`)
     : up.available
-      ? el('div', { class: 'banner ok' }, el('b', {}, 'Eine neue Version ist verfügbar.'), list)
+      ? el('div', { class: 'banner ok' }, el('b', {}, 'Eine neue Version ist verfügbar.'), up.news?.length ? newsList(up.news) : null, list)
       : el('div', { class: 'banner info' }, up.checkedAt ? `Du hast die neueste Version (geprüft am ${new Date(up.checkedAt).toLocaleString('de-DE')}).` : 'Noch nicht nach Updates gesucht.');
   return sysCard('Updates',
     el('p', {}, el('b', {}, 'Installiert: '), ver, el('span', { class: 'muted small' }, inst.kind === 'git' ? ' · Git-Ordner' : ' · aus ZIP installiert')),
@@ -424,13 +424,17 @@ function setNavVersion(up) {
   else if (up && up.available) parts.push(el('span', { class: 'nv-new' }, 'Update'));
   box.replaceChildren(...parts);
   const sha = v.sha ? ' Stand ' + v.sha : '';
-  box.title = APP.restartNeeded ? 'Das Dashboard wurde aktualisiert, läuft aber noch mit dem alten Stand. Klicken, dann unter „Neustart und Speicherort“ neu starten.' + sha : (up && up.available ? `Neue Version verfügbar (${up.pending.length} Änderung(en)). Klicken zum Aktualisieren.` : 'Version des Dashboards.') + sha;
+  box.title = APP.restartNeeded ? 'Das Dashboard wurde aktualisiert, läuft aber noch mit dem alten Stand. Klicken, dann unter „Neustart und Speicherort“ neu starten.' + sha : (up && up.available ? `Neue Version verfügbar (${up.pending.length} Änderung(en)). Klicken zum Aktualisieren.` : 'Version des Dashboards. Klicken zeigt, was neu ist.') + sha;
   box.hidden = false;
 }
 (function navVersionInit() {
   const box = document.getElementById('navVersion');
   if (!box) return;
-  const open = () => { showTab('system'); document.getElementById('tabs')?.classList.remove('open'); };
+  // Wartet ein Update oder ein Neustart, geht es dorthin, sonst zu „Was ist neu?“
+  const open = () => {
+    if (box.querySelector('.nv-new')) showTab('system'); else showNews();
+    document.getElementById('tabs')?.classList.remove('open');
+  };
   box.addEventListener('click', open);
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 })();
@@ -513,3 +517,33 @@ function setNavVersion(up) {
     showTab(a.dataset.goto);
   });
 })();
+
+// ---------------------------------------------------------------- Was ist neu? (Quelle: public/changelog.json)
+function newsList(entries) {
+  const lang = window.I18N && I18N.lang !== 'de' ? 'en' : 'de';
+  return el('div', { class: 'news', 'data-no-i18n': '' }, entries.map((e) => el('div', { class: 'news-entry' },
+    el('b', {}, `v${e.version}`), el('span', { class: 'muted small' }, ` · ${new Date(e.date).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB')}`),
+    el('ul', { class: 'small' }, (e[lang] || e.de || []).map((t) => el('li', {}, t))))));
+}
+
+const NEWS = (function installNews() {
+  const body = el('div', {});
+  const box = el('details', { class: 'card help-item', id: 'whatsNew' }, el('summary', {}, 'Was ist neu?'), body);
+  document.getElementById('tab-help')?.append(box);
+  let loaded = null;
+  const load = () => {
+    loaded = loaded || fetch('changelog.json', { cache: 'no-cache' }).then((r) => r.json()).then((list) => body.replaceChildren(newsList(list)))
+      .catch(() => { loaded = null; body.replaceChildren(el('p', { class: 'muted' }, 'Die Liste konnte nicht geladen werden.')); });
+    return loaded;
+  };
+  const help = loaders.help;
+  loaders.help = () => Promise.all([help(), load()]);
+  return { box, load };
+}());
+
+async function showNews() {
+  showTab('help');
+  await NEWS.load();
+  NEWS.box.open = true;
+  NEWS.box.scrollIntoView({ block: 'start' });
+}

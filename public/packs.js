@@ -32,6 +32,7 @@ async function loadForceCard() {
       reportResult(await api('POST', '/api/packs/force', { enabled: on }), on ? 'Resource Packs sind jetzt Pflicht.' : 'Resource Packs sind jetzt freiwillig.');
       await loadForceCard();
     }),
+    s.force ? null : el('p', { class: 'muted small' }, 'Einschalten, um Packs zu suchen, herunterzuladen und zu verwalten.'),
     s.force ? el('div', { class: 'row' }, el('button', { class: 'btn primary', type: 'button', onclick: () => showTab('packs') }, 'Resource-Pack-Verwaltung öffnen →'), el('span', { class: 'muted small' }, `${active} Pack(s) aktiv`)) : null,
     s.restartNeeded ? el('div', { class: 'banner warn' }, 'Der Server läuft. Änderungen gelten nach einem Neustart des Servers.') : null,
   ].filter(Boolean));
@@ -130,6 +131,69 @@ function javaOptionsCard(s) {
     s.java.warning ? el('div', { class: 'banner warn' }, s.java.warning) : null);
 }
 
+// ---------------------------------------------------------------- Suchen und Herunterladen (Modrinth)
+// Die Karte bleibt beim Neuzeichnen der Seite erhalten, damit Suchbegriff und Treffer nicht verschwinden
+const PACKSEARCH = { card: null, run: null, server: null, offset: 0, token: 0, loaded: false };
+
+function searchCard(s) {
+  if (PACKSEARCH.card) return PACKSEARCH.card;
+  const input = el('input', { type: 'search', placeholder: 'Resource Packs suchen (leer lassen zum Durchstöbern) …', maxlength: '100', 'aria-label': 'Resource Packs suchen' });
+  const sort = el('select', { 'aria-label': 'Sortierung' }, [['downloads', 'Beliebteste'], ['relevance', 'Relevanz'], ['updated', 'Zuletzt aktualisiert'], ['newest', 'Neueste']].map(([v, t]) => el('option', { value: v }, t)));
+  const all = el('input', { type: 'checkbox' });
+  const convert = el('input', { type: 'checkbox' });
+  convert.checked = s.support.bedrock;
+  convert.disabled = !s.support.bedrock;
+  const list = el('ul', { class: 'pack-hits' });
+  const count = el('p', { class: 'muted small' });
+  const more = el('button', { class: 'btn small', type: 'button', hidden: true, onclick: () => run(false) }, 'Mehr anzeigen');
+
+  const hit = (h) => el('li', { class: 'pack-hit' },
+    h.icon ? el('img', { src: h.icon, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : el('span', { class: 'noicon', 'aria-hidden': 'true' }),
+    el('div', { class: 'pack-text' },
+      el('b', { 'data-no-i18n': '' }, el('a', { href: `https://modrinth.com/resourcepack/${encodeURIComponent(h.slug)}`, target: '_blank', rel: 'noopener' }, h.title)),
+      el('div', { class: 'muted small', 'data-no-i18n': '' }, h.description),
+      el('div', { class: 'pack-tags' },
+        el('span', { class: 'tag' }, `⬇ ${Intl.NumberFormat('de-DE', { notation: 'compact', maximumFractionDigits: 1 }).format(h.downloads || 0)}`),
+        h.supportsVersion === false ? el('span', { class: 'tag warn-tag' }, 'nicht für deine Version') : null)),
+    el('button', {
+      class: 'btn small primary', type: 'button',
+      onclick: (e) => guarded(e.currentTarget, async () => { jobDismissed = null; await api('POST', '/api/packs/install', { id: h.id, convert: convert.checked }); }),
+    }, 'Herunterladen'));
+
+  async function run(reset) {
+    const token = ++PACKSEARCH.token;
+    if (reset) { PACKSEARCH.offset = 0; list.replaceChildren(el('li', { class: 'muted' }, 'Suche …')); count.textContent = ''; }
+    more.disabled = true;
+    try {
+      const r = await api('GET', `/api/packs/search?q=${encodeURIComponent(input.value.trim())}&sort=${sort.value}&offset=${PACKSEARCH.offset}&all=${all.checked ? 1 : 0}`);
+      if (token !== PACKSEARCH.token) return;
+      if (reset) list.replaceChildren(...(r.hits.length ? r.hits.map(hit) : [el('li', { class: 'muted' }, 'Nichts gefunden.')]));
+      else list.append(...r.hits.map(hit));
+      PACKSEARCH.offset += r.hits.length;
+      PACKSEARCH.loaded = true;
+      more.hidden = PACKSEARCH.offset >= r.total || !r.hits.length;
+      count.textContent = r.total ? `${Intl.NumberFormat('de-DE').format(r.total)} Treffer (Modrinth)` : '';
+    } catch (e) {
+      if (token === PACKSEARCH.token) list.replaceChildren(el('li', { style: 'color:var(--error)' }, e.message));
+    } finally {
+      more.disabled = false;
+    }
+  }
+
+  const form = el('form', { class: 'pack-search', onsubmit: (e) => { e.preventDefault(); run(true); } },
+    input, sort, el('button', { class: 'btn', type: 'submit' }, 'Suchen'),
+    el('label', { class: 'checkline small' }, all, el('span', {}, 'Auch Packs zeigen, die nicht für meine Minecraft-Version gemeldet sind')),
+    el('label', { class: 'checkline small' }, convert, el('span', {}, 'Nach dem Herunterladen für Bedrock-Spieler konvertieren (nur Texturen)')));
+  sort.addEventListener('change', () => run(true));
+  all.addEventListener('change', () => run(true));
+  PACKSEARCH.card = el('div', { class: 'card' },
+    el('h2', {}, 'Packs suchen und herunterladen'),
+    el('p', { class: 'muted small' }, 'Quelle ist Modrinth. Dort gibt es Java-Packs. Für Bedrock-Spieler wandelt das Dashboard die Texturen um; fertige Bedrock-Packs lädst du unten als Datei hoch.'),
+    form, list, count, more);
+  PACKSEARCH.run = run;
+  return PACKSEARCH.card;
+}
+
 function renderPacks(s) {
   const g = s.geyser;
   const group = (edition, kind) => s.packs.filter((p) => p.kind === kind && (!edition || p.edition === edition));
@@ -144,6 +208,7 @@ function renderPacks(s) {
     !s.support.bedrock ? el('div', { class: 'banner info' }, s.support.bedrockReason) : null,
     s.support.bedrock && !g.installed ? el('div', { class: 'banner info' }, 'Für Bedrock-Spieler muss Geyser installiert sein (Reiter „Bedrock“).') : null,
     ...s.notes.map((n) => el('div', { class: 'banner info' }, n)),
+    searchCard(s),
     uploadCard(s),
     packList('Java-Packs', 'Oben hat Vorrang. Mehrere aktive Packs werden zu einem Download zusammengeführt.', group('java', 'resources'), s, 'Noch keine Java-Packs.'),
     packList('Bedrock-Packs', 'Für Handy, Konsole, Switch und Windows-App über Geyser. Oben hat Vorrang. Mehrere aktive Packs werden zu einem zusammengeführt.', group('bedrock', 'resources'), s, 'Noch keine Bedrock-Packs.'),
@@ -163,7 +228,11 @@ function renderPacks(s) {
 
 async function loadPacks() {
   const s = await api('GET', '/api/packs');
+  // Anderer Server gewählt: Treffer passen nicht mehr zu seiner Version
+  const server = `${s.server.type}|${s.server.mcVersion}`;
+  if (PACKSEARCH.server !== server) { PACKSEARCH.server = server; PACKSEARCH.card = null; PACKSEARCH.loaded = false; }
   renderPacks(s);
+  if (!PACKSEARCH.loaded) PACKSEARCH.run(true);
 }
 
 // ---------------------------------------------------------------- Java Health Regeneration
@@ -191,6 +260,19 @@ async function loadRegenCard() {
   ].filter(Boolean));
 }
 
+// Kann eine Karte nicht geladen werden, bleibt sie nicht leer, sondern sagt warum
+async function filled(boxId, title, load) {
+  try {
+    await load();
+  } catch (e) {
+    $(boxId).replaceChildren(el('h2', {}, title),
+      el('div', { class: 'banner warn' }, el('div', {}, e.message), el('div', { class: 'small' }, 'Wurde das Dashboard gerade aktualisiert? Dann bitte einmal neu starten.')),
+      el('button', { class: 'btn small', type: 'button', onclick: () => filled(boxId, title, load) }, 'Erneut versuchen'));
+  }
+}
+const showForceCard = () => filled('#forceCard', 'Resource Packs', loadForceCard);
+const showRegenCard = () => filled('#regenCard', 'Java Health Regeneration', loadRegenCard);
+
 // ---------------------------------------------------------------- Einbauen
 
 (function installPacks() {
@@ -204,7 +286,7 @@ async function loadRegenCard() {
     el('div', { id: 'packsBody' })));
   loaders.packs = loadPacks;
   const settings = loaders.settings;
-  loaders.settings = () => Promise.all([settings(), loadForceCard()]);
+  loaders.settings = () => Promise.all([settings(), showForceCard()]);
   const bedrockLoader = loaders.bedrock;
-  loaders.bedrock = () => Promise.all([bedrockLoader(), loadRegenCard()]);
+  loaders.bedrock = () => Promise.all([bedrockLoader(), showRegenCard()]);
 }());

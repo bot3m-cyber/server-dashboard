@@ -791,3 +791,18 @@ html.i18n-loading body { visibility: hidden; }
 .switch-hint { margin-top: 10px; }
 @media (max-width: 640px) { .pack-item { flex-wrap: wrap; } .pack-actions { width: 100%; justify-content: flex-start; } }
 #packsBody code { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
+
+/* Was ist neu? */
+.news-entry { margin: 10px 0; }
+.news-entry ul { margin: 4px 0 0; padding-left: 1.2rem; display: grid; gap: 3px; }
+#whatsNew { margin-top: 24px; scroll-margin-top: 90px; }
+
+/* Resource-Pack-Suche */
+.pack-search { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin: 8px 0; }
+.pack-search input[type=search] { min-width: 0; }
+.pack-search label { grid-column: 1 / -1; margin: 0; }
+.pack-hits { list-style: none; padding: 0; margin: 0; }
+.pack-hit { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--border); }
+.pack-hit img, .pack-hit .noicon { width: 56px; height: 56px; border-radius: 10px; flex: none; background: var(--panel-2); }
+.pack-hit .pack-text a { color: inherit; }
+@media (max-width: 640px) { .pack-search { grid-template-columns: 1fr 1fr; } .pack-search input[type=search] { grid-column: 1 / -1; } .pack-hit { flex-wrap: wrap; } }

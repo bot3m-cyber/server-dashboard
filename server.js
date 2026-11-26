@@ -993,6 +993,13 @@ app.post('/api/packs/upload', async (req, res, next) => {
     next(e);
   }
 });
+app.get('/api/packs/search', api(async (req) => resourcepacks.search(req.query.q, { offset: req.query.offset, sort: String(req.query.sort || ''), allVersions: req.query.all === '1' })));
+app.post('/api/packs/install', api(async (req) => {
+  const id = String(req.body?.id || '');
+  if (!/^[A-Za-z0-9_-]{2,64}$/.test(id)) throw new UserError('Ungültige Anfrage.');
+  if (HOSTED) await quota.assertDisk(req.user, 0);
+  return { job: jobs.run('packinstall', 'Resource Pack herunterladen', (job) => resourcepacks.install(id, { convert: !!req.body?.convert }, job)) };
+}));
 app.post('/api/packs/toggle', api(async (req) => resourcepacks.setEnabled(String(req.body?.id || ''), !!req.body?.enabled)));
 app.post('/api/packs/move', api(async (req) => resourcepacks.move(String(req.body?.id || ''), req.body?.direction === 'up' ? 'up' : 'down')));
 app.post('/api/packs/delete', api(async (req) => resourcepacks.remove(String(req.body?.id || ''))));

@@ -392,6 +392,7 @@ function renderJob(job) {
       if (state.tab === 'cloud') loadCloud();
       if (state.tab === 'servers') loadServers();
     }
+    if (job.type === 'packinstall' && state.tab === 'packs') loadPacks();
     if (job.type === 'modinstall') {
       if (state.tab === 'mods') loadMods();
       if (state.tab === 'bedrock') loadBedrock();
@@ -1125,11 +1126,14 @@ $('#btnBackup').addEventListener('click', (e) => guarded(e.currentTarget, async 
 // ====================================================================== Start
 
 (async function init() {
+  // Die Reiter werden zum Teil erst von späteren Skripten angemeldet: vor der Wahl der Startseite auf alle warten
+  const scripts = new Promise((resolve) => { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resolve, { once: true }); else resolve(); });
   connect();
   let initial = location.hash.slice(1);
   const setupP = api('GET', '/api/setup').catch((e) => { toast(e.message, 'error'); return null; });
   // Antwortet der Server langsam (schwaches Handy-Netz), zeigen wir die Seite nach 1,5 s schon an, statt eine leere Seite zu lassen
   const first = await Promise.race([setupP, new Promise((resolve) => setTimeout(() => resolve('langsam'), 1500))]);
+  await scripts;
   if (first === 'langsam') {
     showTab(loaders[initial] ? initial : 'home');
     const late = await setupP;
