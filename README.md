@@ -64,6 +64,22 @@ Alle Einstellungen liegen im Ordner `data/` und stehen in `.gitignore`. `update.
 
 **Update im Dashboard:** Unter „Netzwerk & Betrieb“ → „Dashboard aktualisieren“ prüft das Dashboard bei GitHub, ob es eine neue Version gibt (einmal täglich, abschaltbar), zeigt die Änderungsliste und installiert sie per Knopfdruck. Der alte Programmstand wird vorher nach `data/update-backup` gesichert, bei einem Fehler wird zurückgesetzt, danach startet das Dashboard neu. Dazu müssen alle Minecraft-Server gestoppt sein. Einstellungen, Server und Welten bleiben unberührt.
 
+## Resource Packs („Force Global Resources“)
+
+Unter **Einstellungen → Resource Packs** schaltest du „Force Global Resources“ ein. Dann erscheint der Knopf zur **Resource-Pack-Verwaltung**: `.zip`, `.mcpack` und `.mcaddon` hochladen, aktivieren, deaktivieren, löschen und die Reihenfolge ändern (oben gewinnt). Eingeschaltet sind die Packs beim Beitritt Pflicht, ausgeschaltet dürfen Spieler sie ablehnen.
+
+- **Java-Spieler:** Die aktiven Packs werden zu einem Pack zusammengeführt. Das Dashboard liefert es unter `/rp/…` aus (ohne Anmeldung) und trägt es in `server.properties` ein. Die Adresse muss für die Spieler erreichbar sein, und das Dashboard muss laufen.
+- **Bedrock-Spieler (auch Switch):** Geyser sendet das zusammengeführte Pack aus seinem Ordner `packs`. Das Dashboard setzt `force-resource-packs` in Geysers `config.yml`; bei ausgeschalteter Pflicht auch `enable-integrated-pack: false`, weil Geysers eigenes Pack sonst die Annahme erzwingt. Dabei entfallen die Zusatzfunktionen dieses Geyser-Packs.
+- **Konvertieren:** Java → Bedrock überträgt Texturen (Zuordnung aus [GeyserMC PackConverter](https://github.com/GeyserMC/PackConverter), MIT). Modelle, Schriften, Shader, Sounds, eigene Items und Animationen sind nicht dabei.
+- **Behavior Packs:** laufen nur auf dem Bedrock Dedicated Server, nicht auf Java-Servern. Sie lassen sich speichern, aber nicht aktivieren. Bei Vanilla-Servern gibt es kein Geyser und damit keine Bedrock-Packs.
+- Änderungen bei laufendem Server gelten nach dem nächsten Neustart. Vor jeder Änderung an `server.properties` und `config.yml` entsteht eine Sicherung unter `data/config-backup/resourcepacks/`.
+
+## Java Health Regeneration
+
+Der Schalter steht im Reiter **Bedrock**. Leben, Hunger und Sättigung berechnet allein der Java-Server; Geyser schaltet die Regeneration des Bedrock-Spiels ab. Bedrock-Spieler heilen deshalb bereits wie Java-Spieler, und es wird kein zusätzliches Plugin installiert (das würde doppelt heilen). Eingeschaltet stellt das Dashboard sicher, dass die Spielregel für natürliche Regeneration an ist (sie gilt für alle Spieler), ausgeschaltet kommt der vorherige Wert zurück.
+
+**Noch auf echter Hardware zu prüfen:** Nintendo Switch über BedrockConnect (Pack-Download, Pflicht-Abfrage, Heilung).
+
 ## Sprachen
 
 Das Dashboard gibt es auf Deutsch und Englisch (Einstellungen → Sprache). Eine Sprache ist nur eine Datei: `public/lang/<code>.json` (kommt mit Updates) oder `data/lang/<code>.json` (eigene Sprachen und Anpassungen, bleiben bei Updates erhalten). Schlüssel ist der deutsche Originaltext, der Wert die Übersetzung; fehlende Sätze bleiben deutsch. Neue Sprache: `en.json` nach `data/lang/fr.json` kopieren, `_meta` anpassen, Werte übersetzen, Seite neu laden. „Fehlende Sätze exportieren“ in den Einstellungen liefert eine Vorlage. Impressum und Datenschutz haben eigene Dateien in `lib/legaltext/` (`data/legal/` geht vor).

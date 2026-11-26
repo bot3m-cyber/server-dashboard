@@ -770,3 +770,24 @@ html.i18n-loading body { visibility: hidden; }
 .legal-inline article p, .legal-inline article li { line-height: 1.6; }
 .legal-inline article ul { padding-left: 1.3rem; display: grid; gap: 6px; }
 .legal-inline article code { background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; }
+
+/* Resource-Pack-Verwaltung */
+.pack-status { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.pack-status .tag { margin-left: 0; font-size: .82rem; padding: 3px 10px; }
+.tag.warn-tag { border-color: #a8832b; color: #e9c46a; background: #e9c46a1a; }
+.pack-drop { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 14px; text-align: center; border: 2px dashed var(--border); border-radius: 12px; cursor: pointer; }
+.pack-drop:hover, .pack-drop:focus-visible, .pack-drop.over { border-color: var(--accent); background: rgb(var(--accent-rgb) / .07); }
+.pack-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.pack-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--border); }
+.pack-item:first-child { border-top: 0; }
+.pack-icon { width: 56px; height: 56px; flex: none; border-radius: 8px; object-fit: cover; image-rendering: pixelated; background: var(--panel-2); }
+.pack-icon.empty { display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.pack-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.pack-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px; }
+.pack-tags .tag { margin-left: 0; }
+.pack-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.checkline.switch-line.mini { background: none; border: 0; padding: 0; margin: 0 4px 0 0; }
+.pack-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; font-size: .9rem; color: var(--muted); }
+.switch-hint { margin-top: 10px; }
+@media (max-width: 640px) { .pack-item { flex-wrap: wrap; } .pack-actions { width: 100%; justify-content: flex-start; } }
+#packsBody code { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }

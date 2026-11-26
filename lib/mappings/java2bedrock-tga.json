@@ -1,0 +1,602 @@
+{
+ "textures/blocks/cactus_bottom.png": {
+  "tga": "textures/blocks/cactus_bottom.tga",
+  "keep": false
+ },
+ "textures/blocks/cactus_side.png": {
+  "tga": "textures/blocks/cactus_side.tga",
+  "keep": false
+ },
+ "textures/blocks/cactus_top.png": {
+  "tga": "textures/blocks/cactus_top.tga",
+  "keep": false
+ },
+ "textures/blocks/double_plant_fern_bottom.png": {
+  "tga": "textures/blocks/double_plant_fern_bottom.tga",
+  "keep": false
+ },
+ "textures/blocks/double_plant_fern_top.png": {
+  "tga": "textures/blocks/double_plant_fern_top.tga",
+  "keep": false
+ },
+ "textures/blocks/double_plant_grass_bottom.png": {
+  "tga": "textures/blocks/double_plant_grass_bottom.tga",
+  "keep": false
+ },
+ "textures/blocks/double_plant_grass_top.png": {
+  "tga": "textures/blocks/double_plant_grass_top.tga",
+  "keep": false
+ },
+ "textures/blocks/double_plant_syringa_bottom.png": {
+  "tga": "textures/blocks/double_plant_syringa_bottom.tga",
+  "keep": false
+ },
+ "textures/blocks/double_plant_syringa_top.png": {
+  "tga": "textures/blocks/double_plant_syringa_top.tga",
+  "keep": false
+ },
+ "textures/blocks/fern.png": {
+  "tga": "textures/blocks/fern.tga",
+  "keep": false
+ },
+ "textures/blocks/fern_carried.png": {
+  "tga": "textures/blocks/fern_carried.tga",
+  "keep": false
+ },
+ "textures/blocks/grass_side.png": {
+  "tga": "textures/blocks/grass_side.tga",
+  "keep": false
+ },
+ "textures/blocks/grass_side_snowed.png": {
+  "tga": "textures/blocks/grass_side_snowed.tga",
+  "keep": true
+ },
+ "textures/blocks/grindstone_pivot.png": {
+  "tga": "textures/blocks/grindstone_pivot.tga",
+  "keep": false
+ },
+ "textures/blocks/grindstone_round.png": {
+  "tga": "textures/blocks/grindstone_round.tga",
+  "keep": false
+ },
+ "textures/blocks/grindstone_side.png": {
+  "tga": "textures/blocks/grindstone_side.tga",
+  "keep": false
+ },
+ "textures/blocks/kelp_a.png": {
+  "tga": "textures/blocks/kelp_a.tga",
+  "keep": false
+ },
+ "textures/blocks/kelp_b.png": {
+  "tga": "textures/blocks/kelp_b.tga",
+  "keep": false
+ },
+ "textures/blocks/kelp_c.png": {
+  "tga": "textures/blocks/kelp_c.tga",
+  "keep": false
+ },
+ "textures/blocks/kelp_d.png": {
+  "tga": "textures/blocks/kelp_d.tga",
+  "keep": false
+ },
+ "textures/blocks/kelp_top.png": {
+  "tga": "textures/blocks/kelp_top.tga",
+  "keep": false
+ },
+ "textures/blocks/kelp_top_bulb.png": {
+  "tga": "textures/blocks/kelp_top_bulb.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_acacia.png": {
+  "tga": "textures/blocks/leaves_acacia.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_acacia_carried.png": {
+  "tga": "textures/blocks/leaves_acacia_carried.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_big_oak.png": {
+  "tga": "textures/blocks/leaves_big_oak.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_big_oak_carried.png": {
+  "tga": "textures/blocks/leaves_big_oak_carried.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_birch.png": {
+  "tga": "textures/blocks/leaves_birch.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_birch_carried.png": {
+  "tga": "textures/blocks/leaves_birch_carried.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_jungle.png": {
+  "tga": "textures/blocks/leaves_jungle.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_jungle_carried.png": {
+  "tga": "textures/blocks/leaves_jungle_carried.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_oak.png": {
+  "tga": "textures/blocks/leaves_oak.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_oak_carried.png": {
+  "tga": "textures/blocks/leaves_oak_carried.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_spruce.png": {
+  "tga": "textures/blocks/leaves_spruce.tga",
+  "keep": false
+ },
+ "textures/blocks/leaves_spruce_carried.png": {
+  "tga": "textures/blocks/leaves_spruce_carried.tga",
+  "keep": false
+ },
+ "textures/blocks/reeds.png": {
+  "tga": "textures/blocks/reeds.tga",
+  "keep": false
+ },
+ "textures/blocks/scaffolding_bottom.png": {
+  "tga": "textures/blocks/scaffolding_bottom.tga",
+  "keep": false
+ },
+ "textures/blocks/scaffolding_side.png": {
+  "tga": "textures/blocks/scaffolding_side.tga",
+  "keep": false
+ },
+ "textures/blocks/scaffolding_top.png": {
+  "tga": "textures/blocks/scaffolding_top.tga",
+  "keep": false
+ },
+ "textures/blocks/seagrass_doubletall_bottom_a.png": {
+  "tga": "textures/blocks/seagrass_doubletall_bottom_a.tga",
+  "keep": false
+ },
+ "textures/blocks/seagrass_doubletall_bottom_b.png": {
+  "tga": "textures/blocks/seagrass_doubletall_bottom_b.tga",
+  "keep": false
+ },
+ "textures/blocks/seagrass_doubletall_top_a.png": {
+  "tga": "textures/blocks/seagrass_doubletall_top_a.tga",
+  "keep": false
+ },
+ "textures/blocks/seagrass_doubletall_top_b.png": {
+  "tga": "textures/blocks/seagrass_doubletall_top_b.tga",
+  "keep": false
+ },
+ "textures/blocks/stonecutter2_saw.png": {
+  "tga": "textures/blocks/stonecutter2_saw.tga",
+  "keep": false
+ },
+ "textures/blocks/tallgrass.png": {
+  "tga": "textures/blocks/tallgrass.tga",
+  "keep": true
+ },
+ "textures/blocks/tallgrass_carried.png": {
+  "tga": "textures/blocks/tallgrass_carried.tga",
+  "keep": false
+ },
+ "textures/entity/blaze.png": {
+  "tga": "textures/entity/blaze.tga",
+  "keep": false
+ },
+ "textures/entity/phantom.png": {
+  "tga": "textures/entity/phantom.tga",
+  "keep": false
+ },
+ "textures/entity/banner/banner.png": {
+  "tga": "textures/entity/banner/banner.tga",
+  "keep": false
+ },
+ "textures/entity/banner/banner_pattern_illager.png": {
+  "tga": "textures/entity/banner/banner_pattern_illager.tga",
+  "keep": false
+ },
+ "textures/entity/banner_base.png": {
+  "tga": "textures/entity/banner/banner_base.tga",
+  "keep": false
+ },
+ "textures/entity/banner/border.png": {
+  "tga": "textures/entity/banner/banner_border.tga",
+  "keep": false
+ },
+ "textures/entity/banner/bricks.png": {
+  "tga": "textures/entity/banner/banner_bricks.tga",
+  "keep": false
+ },
+ "textures/entity/banner/circle.png": {
+  "tga": "textures/entity/banner/banner_circle.tga",
+  "keep": false
+ },
+ "textures/entity/banner/creeper.png": {
+  "tga": "textures/entity/banner/banner_creeper.tga",
+  "keep": false
+ },
+ "textures/entity/banner/cross.png": {
+  "tga": "textures/entity/banner/banner_cross.tga",
+  "keep": false
+ },
+ "textures/entity/banner/curly_border.png": {
+  "tga": "textures/entity/banner/banner_curly_border.tga",
+  "keep": false
+ },
+ "textures/entity/banner/diagonal_left.png": {
+  "tga": "textures/entity/banner/banner_diagonal_left.tga",
+  "keep": false
+ },
+ "textures/entity/banner/diagonal_right.png": {
+  "tga": "textures/entity/banner/banner_diagonal_right.tga",
+  "keep": false
+ },
+ "textures/entity/banner/diagonal_up_left.png": {
+  "tga": "textures/entity/banner/banner_diagonal_up_left.tga",
+  "keep": false
+ },
+ "textures/entity/banner/diagonal_up_right.png": {
+  "tga": "textures/entity/banner/banner_diagonal_up_right.tga",
+  "keep": false
+ },
+ "textures/entity/banner/flower.png": {
+  "tga": "textures/entity/banner/banner_flower.tga",
+  "keep": false
+ },
+ "textures/entity/banner/gradient.png": {
+  "tga": "textures/entity/banner/banner_gradient.tga",
+  "keep": false
+ },
+ "textures/entity/banner/gradient_up.png": {
+  "tga": "textures/entity/banner/banner_gradient_up.tga",
+  "keep": false
+ },
+ "textures/entity/banner/half_horizontal.png": {
+  "tga": "textures/entity/banner/banner_half_horizontal.tga",
+  "keep": false
+ },
+ "textures/entity/banner/half_horizontal_bottom.png": {
+  "tga": "textures/entity/banner/banner_half_horizontal_bottom.tga",
+  "keep": false
+ },
+ "textures/entity/banner/half_vertical.png": {
+  "tga": "textures/entity/banner/banner_half_vertical.tga",
+  "keep": false
+ },
+ "textures/entity/banner/half_vertical_right.png": {
+  "tga": "textures/entity/banner/banner_half_vertical_right.tga",
+  "keep": false
+ },
+ "textures/entity/banner/mojang.png": {
+  "tga": "textures/entity/banner/banner_mojang.tga",
+  "keep": false
+ },
+ "textures/entity/banner/piglin.png": {
+  "tga": "textures/entity/banner/banner_piglin.tga",
+  "keep": false
+ },
+ "textures/entity/banner/rhombus.png": {
+  "tga": "textures/entity/banner/banner_rhombus.tga",
+  "keep": false
+ },
+ "textures/entity/banner/skull.png": {
+  "tga": "textures/entity/banner/banner_skull.tga",
+  "keep": false
+ },
+ "textures/entity/banner/small_stripes.png": {
+  "tga": "textures/entity/banner/banner_small_stripes.tga",
+  "keep": false
+ },
+ "textures/entity/banner/square_bottom_left.png": {
+  "tga": "textures/entity/banner/banner_square_bottom_left.tga",
+  "keep": false
+ },
+ "textures/entity/banner/square_bottom_right.png": {
+  "tga": "textures/entity/banner/banner_square_bottom_right.tga",
+  "keep": false
+ },
+ "textures/entity/banner/square_top_left.png": {
+  "tga": "textures/entity/banner/banner_square_top_left.tga",
+  "keep": false
+ },
+ "textures/entity/banner/square_top_right.png": {
+  "tga": "textures/entity/banner/banner_square_top_right.tga",
+  "keep": false
+ },
+ "textures/entity/banner/straight_cross.png": {
+  "tga": "textures/entity/banner/banner_straight_cross.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_bottom.png": {
+  "tga": "textures/entity/banner/banner_stripe_bottom.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_center.png": {
+  "tga": "textures/entity/banner/banner_stripe_center.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_downleft.png": {
+  "tga": "textures/entity/banner/banner_stripe_downleft.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_downright.png": {
+  "tga": "textures/entity/banner/banner_stripe_downright.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_left.png": {
+  "tga": "textures/entity/banner/banner_stripe_left.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_middle.png": {
+  "tga": "textures/entity/banner/banner_stripe_middle.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_right.png": {
+  "tga": "textures/entity/banner/banner_stripe_right.tga",
+  "keep": false
+ },
+ "textures/entity/banner/stripe_top.png": {
+  "tga": "textures/entity/banner/banner_stripe_top.tga",
+  "keep": false
+ },
+ "textures/entity/banner/triangle_bottom.png": {
+  "tga": "textures/entity/banner/banner_triangle_bottom.tga",
+  "keep": false
+ },
+ "textures/entity/banner/triangle_top.png": {
+  "tga": "textures/entity/banner/banner_triangle_top.tga",
+  "keep": false
+ },
+ "textures/entity/banner/triangles_bottom.png": {
+  "tga": "textures/entity/banner/banner_triangles_bottom.tga",
+  "keep": false
+ },
+ "textures/entity/banner/triangles_top.png": {
+  "tga": "textures/entity/banner/banner_triangles_top.tga",
+  "keep": false
+ },
+ "textures/entity/cat/allblackcat_tame.png": {
+  "tga": "textures/entity/cat/allblackcat_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/britishshorthair_tame.png": {
+  "tga": "textures/entity/cat/britishshorthair_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/calico_tame.png": {
+  "tga": "textures/entity/cat/calico_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/graytabby_tame.png": {
+  "tga": "textures/entity/cat/graytabby_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/jellie_tame.png": {
+  "tga": "textures/entity/cat/jellie_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/ocelot_tame.png": {
+  "tga": "textures/entity/cat/ocelot_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/persian_tame.png": {
+  "tga": "textures/entity/cat/persian_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/ragdoll_tame.png": {
+  "tga": "textures/entity/cat/ragdoll_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/redtabby_tame.png": {
+  "tga": "textures/entity/cat/redtabby_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/siamesecat_tame.png": {
+  "tga": "textures/entity/cat/siamesecat_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/tabby_tame.png": {
+  "tga": "textures/entity/cat/tabby_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/tuxedo_tame.png": {
+  "tga": "textures/entity/cat/tuxedo_tame.tga",
+  "keep": false
+ },
+ "textures/entity/cat/white_tame.png": {
+  "tga": "textures/entity/cat/white_tame.tga",
+  "keep": false
+ },
+ "textures/entity/dragon/dragon.png": {
+  "tga": "textures/entity/dragon/dragon.tga",
+  "keep": false
+ },
+ "textures/entity/enderman/enderman.png": {
+  "tga": "textures/entity/enderman/enderman.tga",
+  "keep": false
+ },
+ "textures/entity/ghast/ghast_shooting.png": {
+  "tga": "textures/entity/ghast/ghast_shooting.tga",
+  "keep": false
+ },
+ "textures/entity/horse/armor/horse_armor_leather.png": {
+  "tga": "textures/entity/horse/armor/horse_armor_leather.tga",
+  "keep": false
+ },
+ "textures/entity/horse2/armor/horse_armor_leather.png": {
+  "tga": "textures/entity/horse2/armor/horse_armor_leather.tga",
+  "keep": false
+ },
+ "textures/entity/sheep/sheep.png": {
+  "tga": "textures/entity/sheep/sheep.tga",
+  "keep": false
+ },
+ "textures/entity/sheep/sheep_baby.png": {
+  "tga": "textures/entity/sheep/sheep_baby.tga",
+  "keep": false
+ },
+ "textures/entity/slime/magmacube.png": {
+  "tga": "textures/entity/slime/magmacube.tga",
+  "keep": false
+ },
+ "textures/entity/spider/cave_spider.png": {
+  "tga": "textures/entity/spider/cave_spider.tga",
+  "keep": false
+ },
+ "textures/entity/spider/spider.png": {
+  "tga": "textures/entity/spider/spider.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/armorer.png": {
+  "tga": "textures/entity/villager2/professions/armorer.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/butcher.png": {
+  "tga": "textures/entity/villager2/professions/butcher.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/cartographer.png": {
+  "tga": "textures/entity/villager2/professions/cartographer.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/cleric.png": {
+  "tga": "textures/entity/villager2/professions/cleric.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/farmer.png": {
+  "tga": "textures/entity/villager2/professions/farmer.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/fisherman.png": {
+  "tga": "textures/entity/villager2/professions/fisherman.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/fletcher.png": {
+  "tga": "textures/entity/villager2/professions/fletcher.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/leatherworker.png": {
+  "tga": "textures/entity/villager2/professions/leatherworker.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/librarian.png": {
+  "tga": "textures/entity/villager2/professions/librarian.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/nitwit.png": {
+  "tga": "textures/entity/villager2/professions/nitwit.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/shepherd.png": {
+  "tga": "textures/entity/villager2/professions/shepherd.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/stonemason.png": {
+  "tga": "textures/entity/villager2/professions/stonemason.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/toolsmith.png": {
+  "tga": "textures/entity/villager2/professions/toolsmith.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/unskilled.png": {
+  "tga": "textures/entity/villager2/professions/unskilled.tga",
+  "keep": false
+ },
+ "textures/entity/villager2/professions/weaponsmith.png": {
+  "tga": "textures/entity/villager2/professions/weaponsmith.tga",
+  "keep": false
+ },
+ "textures/entity/wolf/wolf_tame.png": {
+  "tga": "textures/entity/wolf/wolf_tame.tga",
+  "keep": false
+ },
+ "textures/entity/zombie/drowned.png": {
+  "tga": "textures/entity/zombie/drowned.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/armorer.png": {
+  "tga": "textures/entity/zombie_villager2/professions/armorer.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/butcher.png": {
+  "tga": "textures/entity/zombie_villager2/professions/butcher.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/cartographer.png": {
+  "tga": "textures/entity/zombie_villager2/professions/cartographer.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/cleric.png": {
+  "tga": "textures/entity/zombie_villager2/professions/cleric.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/farmer.png": {
+  "tga": "textures/entity/zombie_villager2/professions/farmer.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/fisherman.png": {
+  "tga": "textures/entity/zombie_villager2/professions/fisherman.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/fletcher.png": {
+  "tga": "textures/entity/zombie_villager2/professions/fletcher.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/leatherworker.png": {
+  "tga": "textures/entity/zombie_villager2/professions/leatherworker.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/librarian.png": {
+  "tga": "textures/entity/zombie_villager2/professions/librarian.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/nitwit.png": {
+  "tga": "textures/entity/zombie_villager2/professions/nitwit.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/shepherd.png": {
+  "tga": "textures/entity/zombie_villager2/professions/shepherd.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/stonemason.png": {
+  "tga": "textures/entity/zombie_villager2/professions/stonemason.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/toolsmith.png": {
+  "tga": "textures/entity/zombie_villager2/professions/toolsmith.tga",
+  "keep": false
+ },
+ "textures/entity/zombie_villager2/professions/weaponsmith.png": {
+  "tga": "textures/entity/zombie_villager2/professions/weaponsmith.tga",
+  "keep": false
+ },
+ "textures/items/fireworks_charge.png": {
+  "tga": "textures/items/fireworks_charge.tga",
+  "keep": false
+ },
+ "textures/items/leather_boots.png": {
+  "tga": "textures/items/leather_boots.tga",
+  "keep": false
+ },
+ "textures/items/leather_helmet.png": {
+  "tga": "textures/items/leather_helmet.tga",
+  "keep": false
+ },
+ "textures/items/leather_horse_armor.png": {
+  "tga": "textures/items/leather_horse_armor.tga",
+  "keep": false
+ },
+ "textures/items/leather_leggings.png": {
+  "tga": "textures/items/leather_leggings.tga",
+  "keep": false
+ },
+ "textures/models/armor/leather_1.png": {
+  "tga": "textures/models/armor/leather_1.tga",
+  "keep": false
+ },
+ "textures/models/armor/leather_2.png": {
+  "tga": "textures/models/armor/leather_2.tga",
+  "keep": false
+ }
+}

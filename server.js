@@ -56,6 +56,8 @@ const systemRoutes = require('./lib/system');
 const runstate = require('./lib/runstate');
 const legal = require('./lib/legal');
 const servericons = require('./lib/servericons');
+const resourcepacks = require('./lib/resourcepacks');
+const healthregen = require('./lib/healthregen');
 
 const HOSTED = hosted.enabled();
 const PORT = netconf.get().port; // Standard 3000, einstellbar im Reiter „Netzwerk & Betrieb“ (oder per Umgebungsvariable PORT)
@@ -97,6 +99,16 @@ const mc = new Proxy({}, {
 
 const app = express();
 app.disable('x-powered-by');
+
+// Resource Pack für Java-Spieler: der Minecraft-Client lädt es ohne Anmeldung. Ausgeliefert wird nur die gerade gebaute Datei
+// eines Servers, und nur, wer ihre Prüfsumme kennt. Deshalb steht diese Route vor allen Zugriffsprüfungen.
+app.get('/rp/:server/:file', (req, res) => {
+  const m = /^([a-f0-9]{40}).zip$/.exec(req.params.file);
+  const file = m && resourcepacks.publicFile(req.params.server, m[1]);
+  if (!file) return res.status(404).end();
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  return res.type('application/zip').sendFile(file, { dotfiles: 'allow' });
+});
 
 // Schutz gegen DNS-Rebinding: nur Aufrufe an die erlaubten Adressen annehmen
 // Von anderen Geräten ist jede Adresse (IP oder Domain) erlaubt, sobald ein Zugangspasswort gesetzt ist.
@@ -319,6 +331,12 @@ mcRegistry.onCreate((inst) => {
     if (s.state === 'läuft' && lastNotifyState !== 'läuft') inCtx(() => notify.event('start', 'Server ist online 🟢', 'Der Server ist gestartet. Spieler können sich verbinden.'));
     if (s.state === 'aus' && lastNotifyState !== 'aus' && !s.crashed) inCtx(() => notify.event('stop', 'Server ist aus', 'Der Server wurde gestoppt.'));
     lastNotifyState = s.state;
+  });
+  // Java Health Regeneration: die Spielregel lässt sich nur bei laufendem Server prüfen und setzen
+  inst.on('status', (s) => {
+    if (s.state !== 'läuft' || inst.regenSynced === s.startedAt) return;
+    inst.regenSynced = s.startedAt;
+    setTimeout(() => inCtx(() => healthregen.sync().catch((e) => inst.sys(`Java Health Regeneration: ${e.message}`))), 2500);
   });
   // Nach dem ersten Start eines Presets mit Bedrock: Spieler ohne Java-Account zulassen
   inst.on('status', (s) => {
@@ -960,6 +978,37 @@ app.post('/api/bedrock/auth', api(async (req) => {
   requireStopped('Diese Einstellung ändern');
   bedrock.setAuthType(req.body?.type);
 }));
+
+// ---------------------------------------------------------------- Force Global Resources (Resource-, Behavior-Packs, Add-ons)
+
+app.get('/api/packs', api(async () => resourcepacks.state()));
+app.post('/api/packs/upload', async (req, res, next) => {
+  try {
+    let name = '';
+    try { name = decodeURIComponent(String(req.headers['x-filename'] || '')); } catch { /* ungültig */ }
+    if (HOSTED) await quota.assertDisk(req.user, Number(req.headers['content-length']) || 0);
+    res.json({ ok: true, ...(await resourcepacks.upload(req, path.basename(name), { convert: req.headers['x-convert'] === '1' })) });
+  } catch (e) {
+    req.resume(); // Rest der Datei verwerfen, damit die Fehlermeldung ankommt
+    next(e);
+  }
+});
+app.post('/api/packs/toggle', api(async (req) => resourcepacks.setEnabled(String(req.body?.id || ''), !!req.body?.enabled)));
+app.post('/api/packs/move', api(async (req) => resourcepacks.move(String(req.body?.id || ''), req.body?.direction === 'up' ? 'up' : 'down')));
+app.post('/api/packs/delete', api(async (req) => resourcepacks.remove(String(req.body?.id || ''))));
+app.post('/api/packs/convert', api(async (req) => resourcepacks.convert(String(req.body?.id || ''))));
+app.post('/api/packs/force', api(async (req) => resourcepacks.setForce(!!req.body?.enabled)));
+app.post('/api/packs/options', api(async (req) => resourcepacks.setOptions({ urlBase: req.body?.urlBase, prompt: req.body?.prompt })));
+app.post('/api/packs/adopt', api(async (req) => resourcepacks.adopt(String(req.body?.name || ''))));
+app.get('/api/packs/icon/:id', (req, res) => {
+  const file = resourcepacks.icon(req.params.id);
+  if (!file) return res.status(404).end();
+  res.set('Cache-Control', 'no-cache');
+  return res.type('png').sendFile(file, { dotfiles: 'allow' });
+});
+
+app.get('/api/healthregen', api(async () => healthregen.status()));
+app.post('/api/healthregen', api(async (req) => healthregen.setEnabled(!!req.body?.enabled)));
 
 // ---------------------------------------------------------------- Übersicht & Auto-Backup
 
