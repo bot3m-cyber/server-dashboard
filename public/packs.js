@@ -1,5 +1,5 @@
 'use strict';
-/* "Force Global Resources" (Schalter unter Einstellungen, eigene Verwaltungsseite) und
+/* "Force Global Resources" (Schalter unter Server-Einstellungen, eigene Verwaltungsseite) und
    "Java Health Regeneration" (Karte im Reiter Bedrock). */
 
 const SWITCH_HINT = 'Auf einer echten Nintendo Switch noch nicht getestet. Bitte einmal mit der Switch über BedrockConnect beitreten und prüfen.';
@@ -27,7 +27,7 @@ function updatePacksNav(s) {
   if (b) b.hidden = !(s.force || s.packs.length);
 }
 
-// ---------------------------------------------------------------- Schalter unter Einstellungen
+// ---------------------------------------------------------------- Schalter unter Server-Einstellungen
 
 async function loadForceCard() {
   const box = $('#forceCard');
@@ -369,8 +369,7 @@ const showRegenCard = () => filled('#regenCard', 'Java Health Regeneration', loa
 // ---------------------------------------------------------------- Einbauen
 
 (function installPacks() {
-  const lang = document.getElementById('langCard');
-  lang.after(el('div', { class: 'card', id: 'forceCard' }, el('h2', {}, 'Resource Packs')));
+  $('#ramCard').before(el('div', { class: 'card', id: 'forceCard' }, el('h2', {}, 'Resource Packs')));
   $('.auth-card').after(el('div', { class: 'card bedrock-card', id: 'regenCard' }, el('h2', {}, 'Java Health Regeneration')));
   $('main').append(el('section', { id: 'tab-packs', class: 'tab', hidden: true },
     el('h1', {}, 'Resource-Pack-Verwaltung'),

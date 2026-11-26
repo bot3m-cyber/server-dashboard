@@ -1932,6 +1932,16 @@
   "Deine Freunde verbinden sich, egal von wo, in Minecraft über": "Your friends connect from anywhere in Minecraft via",
   "Deine Freunde verbinden sich mit": "Your friends connect to",
   "Adresse zum Weitergeben": "Address to share",
-  "Deine Domain · Port {0}": "Your domain · port {0}"
+  "Deine Domain · Port {0}": "Your domain · port {0}",
+  "Dieser Server": "This server",
+  "Dashboard": "Dashboard",
+  "Server": "Server",
+  "Zum Wechseln erst den Server stoppen.": "Stop the server first to switch.",
+  "Spielregeln und Zugang": "Game rules and access",
+  "Dashboard-Einstellungen": "Dashboard settings",
+  "Gilt für das Dashboard, nicht für einen einzelnen Server.": "Applies to the dashboard, not to a single server.",
+  "Nur für den oben links im Menü gewählten Server.": "Only for the server selected at the top left of the menu.",
+  "Die Whitelist schaltest du unter „Server-Einstellungen“ ein.": "You switch the whitelist on under “Server settings”.",
+  "Plugin hinzufügen": "Add plugin"
  }
 }

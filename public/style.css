@@ -812,3 +812,11 @@ html.i18n-loading body { visibility: hidden; }
 .plain-list.commit-list li { display: block; text-align: left; }
 .ip.share { border-color: var(--accent); font-size: 1.1rem; }
 .ip.share .btn { margin-left: auto; }
+
+/* Server-Auswahl oben im Menü */
+.server-switch { padding: 0 4px 6px; }
+.server-switch label { display: block; padding: 0 6px 4px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.server-switch select { width: 100%; border-color: var(--accent); background: rgb(var(--accent-rgb) / .1); }
+.server-switch option { background: var(--panel); color: var(--text); }
+.server-switch p { margin: 4px 6px 0; }
+@media (min-width: 960px) { .tabs .server-switch { flex: none; } }

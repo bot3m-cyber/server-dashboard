@@ -7,7 +7,7 @@ const RAIL_TIPS = {
   servers: ['Presets installieren alles mit einem Klick: Server, Plugins und Einstellungen.', 'Vorhandene Server lassen sich übernehmen, ohne dass Dateien verändert werden.', 'Es läuft immer nur ein Server gleichzeitig.'],
   console: ['Mit Pfeil hoch holst du frühere Befehle zurück.', 'Mit den Filtern siehst du nur Chat, Warnungen oder Fehler.', 'Stoppe den Server immer über „Stopp“, damit die Welt gespeichert wird.'],
   mods: ['„Mods verbessern“ schaltet reine Client-Mods ab, ohne etwas zu löschen.', 'Gelöschte Mods liegen im Ordner mods_old/geloescht und lassen sich zurückholen.', 'Updates prüfen lohnt sich nach jedem Minecraft-Update.'],
-  players: ['OPs dürfen alle Befehle. Vergib das Recht sparsam.', 'Die Whitelist schaltest du unter „Einstellungen“ ein.', 'Mit Kicken und Bannen kannst du Spieler direkt vom Server werfen.'],
+  players: ['OPs dürfen alle Befehle. Vergib das Recht sparsam.', 'Die Whitelist schaltest du unter „Server-Einstellungen“ ein.', 'Mit Kicken und Bannen kannst du Spieler direkt vom Server werfen.'],
   invite: ['Für Freunde von außerhalb muss Port 25565 (TCP) im Router freigegeben sein.', 'Klappt die Portfreigabe nicht, helfen playit.gg oder Tailscale.', 'Im Heimnetz reicht die IP aus dem Kasten.'],
   backups: ['Automatische Backups stellst du unten bei „Automatisch sichern“ ein.', 'Vor jedem Update oder Wechsel der Version: erst ein Backup.', 'Beim Wiederherstellen wird die aktuelle Welt vorher automatisch gesichert.'],
   files: ['Mit Strg+S speicherst du im Editor.', 'Protokolle liegen im Ordner logs, Mod-Einstellungen in config.', 'Ändere Dateien möglichst bei gestopptem Server.'],

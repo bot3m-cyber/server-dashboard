@@ -28,23 +28,27 @@
   </header>
 
   <nav class="tabs" id="tabs" aria-label="Bereiche">
-    <div class="nav-label">Start</div>
+    <div class="server-switch" id="serverSwitchBox" hidden>
+      <label for="serverSwitch">Server</label>
+      <select id="serverSwitch" data-no-i18n></select>
+      <p class="muted small" id="serverSwitchHint" hidden>Zum Wechseln erst den Server stoppen.</p>
+    </div>
+    <div class="nav-label">Dieser Server</div>
     <button data-tab="home"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#home"/></svg> Übersicht</button>
-    <button data-tab="servers"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#servers"/></svg> Meine Server</button>
-    <div class="nav-label">Betrieb</div>
-    <button data-tab="console"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#console"/></svg> Server &amp; Konsole</button>
-    <button data-tab="mods"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#mods"/></svg> Mods</button>
     <button data-tab="players"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#players"/></svg> Spieler</button>
-    <button data-tab="backups"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#backups"/></svg> Backups</button>
-    <button data-tab="files"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#files"/></svg> Dateien</button>
-    <button data-tab="auto"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#auto"/></svg> Automatik</button>
-    <div class="nav-label">Verbinden</div>
     <button data-tab="invite"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#invite"/></svg> Freunde einladen</button>
     <button data-tab="bedrock"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#bedrock"/></svg> Bedrock</button>
-    <button data-tab="cloud" class="local-only"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#cloud"/></svg> Cloud</button>
-    <div class="nav-label">Mehr</div>
-    <button data-tab="settings"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#settings"/></svg> Einstellungen</button>
+    <button data-tab="mods"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#mods"/></svg> Mods</button>
+    <button data-tab="settings"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#settings"/></svg> Server-Einstellungen</button>
     <button data-tab="setup"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#setup"/></svg> Einrichtung</button>
+    <button data-tab="auto"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#auto"/></svg> Automatik</button>
+    <button data-tab="console"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#console"/></svg> Server &amp; Konsole</button>
+    <button data-tab="files"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#files"/></svg> Dateien</button>
+    <button data-tab="backups"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#backups"/></svg> Backups</button>
+    <button data-tab="cloud" class="local-only"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#cloud"/></svg> Cloud</button>
+    <div class="nav-label">Dashboard</div>
+    <button data-tab="servers"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#servers"/></svg> Meine Server</button>
+    <button data-tab="dashboard"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#spark"/></svg> Einstellungen</button>
     <button data-tab="help"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#info"/></svg> Anleitung</button>
     <div id="navVersion" class="nav-version" role="button" tabindex="0" hidden></div>
   </nav>
@@ -593,8 +597,10 @@
     </section>
 
     <!-- ======================================================= Einstellungen -->
-    <section id="tab-settings" class="tab" hidden>
-      <h1>Einstellungen</h1>
+    <!-- ======================================================= Einstellungen des Dashboards -->
+    <section id="tab-dashboard" class="tab" hidden>
+      <h1>Dashboard-Einstellungen</h1>
+      <p class="lead">Gilt für das Dashboard, nicht für einen einzelnen Server.</p>
       <div class="card appearance-card">
         <div class="appearance-head">
           <span class="appearance-icon"><svg aria-hidden="true"><use href="assets/icons.svg#settings"/></svg></span>
@@ -646,6 +652,17 @@
         </details>
       </div>
       <div class="card">
+        <h2>Benachrichtigungen</h2>
+        <p class="muted small">Meldungen auf dem Desktop, wenn der Server abstürzt oder jemand beitritt (solange diese Seite offen ist).</p>
+        <button id="btnNotify" class="btn">🔔 Desktop-Benachrichtigungen aktivieren</button>
+      </div>
+      <p class="muted small">Rechtliches: <a href="#impressum" data-goto="impressum">Impressum</a> · <a href="#datenschutz" data-goto="datenschutz">Datenschutz</a></p>
+    </section>
+
+    <section id="tab-settings" class="tab" hidden>
+      <h1>Server-Einstellungen</h1>
+      <p class="lead">Nur für den oben links im Menü gewählten Server.</p>
+      <div class="card" id="ramCard">
         <h2>Arbeitsspeicher (RAM)</h2>
         <p class="muted" id="ramTotal"></p>
         <label class="slider">Maximal (Xmx): <b id="xmxVal"></b>
@@ -659,7 +676,7 @@
       </div>
 
       <div class="card">
-        <h2>Server-Einstellungen</h2>
+        <h2>Spielregeln und Zugang</h2>
         <p class="muted small">Änderungen gelten nach einem Neustart des Servers.</p>
         <form id="propsForm" class="form-grid">
           <label>Name in der Serverliste (MOTD)<input name="motd" type="text" maxlength="150"></label>
@@ -695,11 +712,6 @@
         </div>
       </div>
       <div class="card">
-        <h2>Benachrichtigungen</h2>
-        <p class="muted small">Meldungen auf dem Desktop, wenn der Server abstürzt oder jemand beitritt (solange diese Seite offen ist).</p>
-        <button id="btnNotify" class="btn">🔔 Desktop-Benachrichtigungen aktivieren</button>
-      </div>
-      <div class="card">
         <h2>server.properties als Text</h2>
         <p class="muted small">Für Fortgeschrittene: die komplette Datei bearbeiten.</p>
         <textarea id="propsRaw" rows="18" spellcheck="false"></textarea>
@@ -708,7 +720,6 @@
           <button id="btnRawReload" class="btn ghost">Neu laden</button>
         </div>
       </div>
-      <p class="muted small">Rechtliches: <a href="#impressum" data-goto="impressum">Impressum</a> · <a href="#datenschutz" data-goto="datenschutz">Datenschutz</a></p>
     </section>
 
     <!-- ======================================================= Spieler -->

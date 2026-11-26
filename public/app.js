@@ -162,6 +162,7 @@ const loaders = {
   console: () => loadCrash(false),
   mods: loadMods,
   settings: loadSettings,
+  dashboard: () => {}, // Darstellung und Sprache brauchen nichts zu laden
   players: loadPlayers,
   invite: loadInvite,
   backups: loadBackups,

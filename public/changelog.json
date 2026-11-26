@@ -1,5 +1,19 @@
 [
  {
+  "version": "1.5.0",
+  "date": "2026-11-26",
+  "de": [
+   "Neu geordnetes Menü: „Dieser Server“ (Spielen zuerst, Technik und Backups danach) und „Dashboard“.",
+   "Server-Auswahl oben im Menü.",
+   "Einstellungen getrennt: „Server-Einstellungen“ für den gewählten Server, „Einstellungen“ unter Dashboard für Darstellung, Sprache, Meldungen und Rechtliches."
+  ],
+  "en": [
+   "Reorganised menu: “This server” (playing first, technical pages and backups after) and “Dashboard”.",
+   "Server selector at the top of the menu.",
+   "Settings split: “Server settings” for the selected server, “Settings” under Dashboard for appearance, language, notifications and legal pages."
+  ]
+ },
+ {
   "version": "1.4.3",
   "date": "2026-11-26",
   "de": [

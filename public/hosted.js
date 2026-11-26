@@ -162,7 +162,7 @@ async function loadAdmin() {
 function installAdmin() {
   const btn = el('button', { 'data-tab': 'admin' });
   btn.innerHTML = '<svg class="ni" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg> Benutzer';
-  $('#tabs').append(btn);
+  $('#tabs [data-tab=dashboard]').before(btn);
   btn.addEventListener('click', () => showTab('admin'));
   $('main').append(el('section', { id: 'tab-admin', class: 'tab', hidden: true },
     el('h1', {}, 'Benutzer verwalten'), el('p', { class: 'lead' }, 'Nur für Administratoren: Konten, Kontingente und Einstellungen dieser Seite.'), el('div', { id: 'adminBody' })));

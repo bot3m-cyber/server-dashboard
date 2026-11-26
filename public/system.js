@@ -383,7 +383,7 @@ async function loadSystem() {
   const nav = $('#tabs');
   const btn = el('button', { 'data-tab': 'system' });
   btn.innerHTML = '<svg class="ni" aria-hidden="true"><use href="assets/icons.svg#network"/></svg> Netzwerk &amp; Betrieb';
-  const settingsBtn = nav.querySelector('[data-tab=settings]');
+  const settingsBtn = nav.querySelector('[data-tab=dashboard]');
   if (settingsBtn) settingsBtn.after(btn); else nav.append(btn);
   btn.addEventListener('click', () => showTab('system'));
   $('main').append(el('section', { id: 'tab-system', class: 'tab', hidden: true },
@@ -501,7 +501,7 @@ function setNavVersion(up) {
   for (const page of pages) {
     const other = pages.find((p) => p !== page);
     const nav = el('div', { class: 'legal-nav' },
-      el('a', { href: '#settings', 'data-goto': 'settings' }, '← Einstellungen'),
+      el('a', { href: '#dashboard', 'data-goto': 'dashboard' }, '← Einstellungen'),
       el('span', {},
         el('a', { href: `#${other}`, 'data-goto': other }, other === 'impressum' ? 'Impressum' : 'Datenschutz'),
         ' · ',

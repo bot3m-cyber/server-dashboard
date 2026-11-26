@@ -66,7 +66,7 @@ Alle Einstellungen liegen im Ordner `data/` und stehen in `.gitignore`. `update.
 
 ## Resource Packs („Force Global Resources“)
 
-Unter **Einstellungen → Resource Packs** schaltest du „Force Global Resources“ ein. Dann erscheint **Resource Packs** im Hauptmenü unter „Betrieb“ (und ein Knopf zur **Resource-Pack-Verwaltung**): `.zip`, `.mcpack` und `.mcaddon` hochladen, aktivieren, deaktivieren, löschen und die Reihenfolge ändern (oben gewinnt). Eingeschaltet sind die Packs beim Beitritt Pflicht, ausgeschaltet dürfen Spieler sie ablehnen.
+Unter **Server-Einstellungen → Resource Packs** schaltest du „Force Global Resources“ ein. Dann erscheint **Resource Packs** im Hauptmenü unter „Dieser Server“ (und ein Knopf zur **Resource-Pack-Verwaltung**): `.zip`, `.mcpack` und `.mcaddon` hochladen, aktivieren, deaktivieren, löschen und die Reihenfolge ändern (oben gewinnt). Eingeschaltet sind die Packs beim Beitritt Pflicht, ausgeschaltet dürfen Spieler sie ablehnen.
 
 - **Java-Spieler:** Die aktiven Packs werden zu einem Pack zusammengeführt. Das Dashboard liefert es unter `/rp/…` aus (ohne Anmeldung) und trägt es in `server.properties` ein. Die Adresse muss für die Spieler erreichbar sein, und das Dashboard muss laufen.
 - **Bedrock-Spieler (auch Switch):** Geyser sendet das zusammengeführte Pack aus seinem Ordner `packs`. Das Dashboard setzt `force-resource-packs` in Geysers `config.yml`; bei ausgeschalteter Pflicht auch `enable-integrated-pack: false`, weil Geysers eigenes Pack sonst die Annahme erzwingt. Dabei entfallen die Zusatzfunktionen dieses Geyser-Packs.
@@ -88,7 +88,7 @@ Die Neuerungen je Version stehen unten in der Anleitung des Dashboards („Was i
 
 ## Sprachen
 
-Das Dashboard gibt es auf Deutsch und Englisch (Einstellungen → Sprache). Eine Sprache ist nur eine Datei: `public/lang/<code>.json` (kommt mit Updates) oder `data/lang/<code>.json` (eigene Sprachen und Anpassungen, bleiben bei Updates erhalten). Schlüssel ist der deutsche Originaltext, der Wert die Übersetzung; fehlende Sätze bleiben deutsch. Neue Sprache: `en.json` nach `data/lang/fr.json` kopieren, `_meta` anpassen, Werte übersetzen, Seite neu laden. „Fehlende Sätze exportieren“ in den Einstellungen liefert eine Vorlage. Impressum und Datenschutz haben eigene Dateien in `lib/legaltext/` (`data/legal/` geht vor).
+Das Dashboard gibt es auf Deutsch und Englisch (Dashboard → Einstellungen → Sprache). Eine Sprache ist nur eine Datei: `public/lang/<code>.json` (kommt mit Updates) oder `data/lang/<code>.json` (eigene Sprachen und Anpassungen, bleiben bei Updates erhalten). Schlüssel ist der deutsche Originaltext, der Wert die Übersetzung; fehlende Sätze bleiben deutsch. Neue Sprache: `en.json` nach `data/lang/fr.json` kopieren, `_meta` anpassen, Werte übersetzen, Seite neu laden. „Fehlende Sätze exportieren“ in den Einstellungen liefert eine Vorlage. Impressum und Datenschutz haben eigene Dateien in `lib/legaltext/` (`data/legal/` geht vor).
 
 ## Impressum und Datenschutz
 
