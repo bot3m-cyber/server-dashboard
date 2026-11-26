@@ -1,5 +1,15 @@
 [
  {
+  "version": "1.4.2",
+  "date": "2026-11-26",
+  "de": [
+   "„Resource Packs“ steht jetzt im Hauptmenü unter „Betrieb“, sobald „Force Global Resources“ an ist oder schon Packs vorhanden sind."
+  ],
+  "en": [
+   "“Resource packs” is now in the main menu under “Operation” once “Force Global Resources” is on or packs already exist."
+  ]
+ },
+ {
   "version": "1.4.0",
   "date": "2026-11-26",
   "de": [

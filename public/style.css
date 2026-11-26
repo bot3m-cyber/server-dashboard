@@ -808,3 +808,4 @@ html.i18n-loading body { visibility: hidden; }
 @media (max-width: 640px) { .pack-search { grid-template-columns: 1fr 1fr; } .pack-search input[type=search] { grid-column: 1 / -1; } .pack-hit { flex-wrap: wrap; } }
 .pack-search.cf { grid-template-columns: 1fr auto auto; }
 .pack-hits .btn { text-decoration: none; }
+.tabs button[hidden] { display: none !important; }

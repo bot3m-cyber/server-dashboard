@@ -66,7 +66,7 @@ Alle Einstellungen liegen im Ordner `data/` und stehen in `.gitignore`. `update.
 
 ## Resource Packs („Force Global Resources“)
 
-Unter **Einstellungen → Resource Packs** schaltest du „Force Global Resources“ ein. Dann erscheint der Knopf zur **Resource-Pack-Verwaltung**: `.zip`, `.mcpack` und `.mcaddon` hochladen, aktivieren, deaktivieren, löschen und die Reihenfolge ändern (oben gewinnt). Eingeschaltet sind die Packs beim Beitritt Pflicht, ausgeschaltet dürfen Spieler sie ablehnen.
+Unter **Einstellungen → Resource Packs** schaltest du „Force Global Resources“ ein. Dann erscheint **Resource Packs** im Hauptmenü unter „Betrieb“ (und ein Knopf zur **Resource-Pack-Verwaltung**): `.zip`, `.mcpack` und `.mcaddon` hochladen, aktivieren, deaktivieren, löschen und die Reihenfolge ändern (oben gewinnt). Eingeschaltet sind die Packs beim Beitritt Pflicht, ausgeschaltet dürfen Spieler sie ablehnen.
 
 - **Java-Spieler:** Die aktiven Packs werden zu einem Pack zusammengeführt. Das Dashboard liefert es unter `/rp/…` aus (ohne Anmeldung) und trägt es in `server.properties` ein. Die Adresse muss für die Spieler erreichbar sein, und das Dashboard muss laufen.
 - **Bedrock-Spieler (auch Switch):** Geyser sendet das zusammengeführte Pack aus seinem Ordner `packs`. Das Dashboard setzt `force-resource-packs` in Geysers `config.yml`; bei ausgeschalteter Pflicht auch `enable-integrated-pack: false`, weil Geysers eigenes Pack sonst die Annahme erzwingt. Dabei entfallen die Zusatzfunktionen dieses Geyser-Packs.

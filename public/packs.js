@@ -20,11 +20,19 @@ function reportResult(r, ok) {
   for (const m of [...(r?.messages || []), ...(r?.notes || [])]) toast(m, 'info', 12000);
 }
 
+// ---------------------------------------------------------------- Menüpunkt
+// Er erscheint, sobald „Force Global Resources“ an ist oder der Server schon Packs hat
+function updatePacksNav(s) {
+  const b = document.querySelector('#tabs [data-tab=packs]');
+  if (b) b.hidden = !(s.force || s.packs.length);
+}
+
 // ---------------------------------------------------------------- Schalter unter Einstellungen
 
 async function loadForceCard() {
   const box = $('#forceCard');
   const s = await api('GET', '/api/packs');
+  updatePacksNav(s);
   const active = s.packs.filter((p) => p.enabled).length;
   box.replaceChildren(...[
     el('h2', {}, 'Resource Packs'),
@@ -312,6 +320,7 @@ function renderPacks(s) {
 
 async function loadPacks() {
   const s = await api('GET', '/api/packs');
+  updatePacksNav(s);
   // Anderer Server gewählt: Treffer passen nicht mehr zu seiner Version
   const server = `${s.server.type}|${s.server.mcVersion}`;
   if (PACKSEARCH.server !== server) { PACKSEARCH.server = server; PACKSEARCH.card = null; PACKSEARCH.loaded = false; }
@@ -364,11 +373,17 @@ const showRegenCard = () => filled('#regenCard', 'Java Health Regeneration', loa
   lang.after(el('div', { class: 'card', id: 'forceCard' }, el('h2', {}, 'Resource Packs')));
   $('.auth-card').after(el('div', { class: 'card bedrock-card', id: 'regenCard' }, el('h2', {}, 'Java Health Regeneration')));
   $('main').append(el('section', { id: 'tab-packs', class: 'tab', hidden: true },
-    el('p', {}, el('a', { href: '#settings', 'data-goto': 'settings' }, '← Einstellungen')),
     el('h1', {}, 'Resource-Pack-Verwaltung'),
     el('p', { class: 'lead' }, 'Resource Packs, Behavior Packs und Add-ons für den ausgewählten Server.'),
     el('div', { id: 'packsBody' })));
   loaders.packs = loadPacks;
+
+  const btn = el('button', { 'data-tab': 'packs', hidden: true });
+  btn.innerHTML = '<svg class="ni" aria-hidden="true"><use href="assets/icons.svg#image"/></svg> Resource Packs';
+  btn.addEventListener('click', () => showTab('packs'));
+  $('#tabs [data-tab=mods]').after(btn);
+  // Beim Start (und nach einem Serverwechsel, der die Seite neu lädt) prüfen, ob der Punkt gezeigt wird
+  api('GET', '/api/packs').then(updatePacksNav).catch(() => {});
   const settings = loaders.settings;
   loaders.settings = () => Promise.all([settings(), showForceCard()]);
   const bedrockLoader = loaders.bedrock;
