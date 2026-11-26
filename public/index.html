@@ -114,7 +114,7 @@
               <button class="btn small" id="btnIconChange" type="button"><svg class="action-icon" aria-hidden="true"><use href="assets/icons.svg#image"/></svg> Server-Icon ändern</button>
               <span class="muted small">zehn fertige Icons oder eigenes PNG</span>
             </div>
-            <div class="addr-row"><span class="muted small">Adresse im WLAN</span><b class="mono" id="tileAddr">–</b><button class="btn small ghost" id="btnCopyAddr">Kopieren</button></div>
+            <div class="addr-row"><span class="muted small" id="tileAddrLabel">Adresse im WLAN</span><b class="mono" id="tileAddr">–</b><button class="btn small ghost" id="btnCopyAddr">Kopieren</button></div>
           </div>
           <div class="card">
             <h2>Spieler online <span id="homePlayerCount" class="muted small"></span></h2>
@@ -789,7 +789,7 @@
         <h2 id="inviteAddrTitle">Im selben WLAN / Heimnetz</h2>
         <p id="inviteAddrText">Freunde im selben Netzwerk verbinden sich in Minecraft über <b>Multiplayer → Server hinzufügen</b> mit dieser Adresse:</p>
         <div id="lanIps" class="ip-list"></div>
-        <p class="muted small local-only">Du selbst kannst dich auf diesem PC einfach mit <code>localhost</code> verbinden.</p>
+        <p class="muted small local-only" id="localhostHint">Du selbst kannst dich auf diesem PC einfach mit <code>localhost</code> verbinden.</p>
       </div>
       <div class="card local-only">
         <h2>Über das Internet (Portfreigabe)</h2>
@@ -798,12 +798,13 @@
           <li>Suche nach <b>Portfreigabe</b> bzw. <b>Port-Weiterleitung</b> (FRITZ!Box: Internet → Freigaben → Portfreigaben).</li>
           <li>Lege eine Freigabe an: Protokoll <b>TCP</b>, Port <b id="portNum">25565</b>, Ziel ist dieser PC (<span id="targetIp">deine lokale IP</span>).</li>
           <li>Wenn Windows beim ersten Serverstart fragt, ob Java ins Netzwerk darf: <b>Zulassen</b> klicken.</li>
-          <li>Deine Freunde verbinden sich mit deiner <b>öffentlichen IP</b>:
+          <li id="domainStep" hidden></li>
+          <li id="publicIpStep">Deine Freunde verbinden sich mit deiner <b>öffentlichen IP</b>:
             <span id="publicIp" class="mono">-</span>
             <button id="btnPublicIp" class="btn small">Öffentliche IP anzeigen</button>
           </li>
         </ol>
-        <p class="muted small">Die öffentliche IP ändert sich bei vielen Anschlüssen regelmäßig. Gib die Adresse nur Leuten, denen du vertraust, und nutze am besten die Whitelist.</p>
+        <p class="muted small" id="publicIpNote">Die öffentliche IP ändert sich bei vielen Anschlüssen regelmäßig. Gib die Adresse nur Leuten, denen du vertraust, und nutze am besten die Whitelist.</p>
       </div>
       <div class="banner info local-only">
         <h3>Portfreigabe klappt nicht?</h3>

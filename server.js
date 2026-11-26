@@ -694,7 +694,7 @@ app.post('/api/players/:list', api(async (req) => {
 app.get('/api/network', api(async () => {
   const cfg = config.get();
   if (HOSTED) return { ips: [{ address: hosted.publicHost(), adapter: 'Adresse dieser Seite', likelyLan: true }], port: cfg.port, bedrockPort: cfg.bedrockPort, publicHost: hosted.publicHost(), hosted: true };
-  return { ips: network.localIps(), port: Number(properties.get('server-port', '25565')) || 25565, domain: netconf.get().publicDomain || null };
+  return { ips: network.localIps(), port: Number(properties.get('server-port', '25565')) || 25565, domain: netconf.get().publicDomain || (netconf.get().https.enabled && netconf.get().https.domain) || null };
 }));
 app.get('/api/network/public', api(async () => (HOSTED ? { ip: hosted.publicHost() } : { ip: await network.publicIp() })));
 

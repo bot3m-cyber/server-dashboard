@@ -809,3 +809,6 @@ html.i18n-loading body { visibility: hidden; }
 .pack-search.cf { grid-template-columns: 1fr auto auto; }
 .pack-hits .btn { text-decoration: none; }
 .tabs button[hidden] { display: none !important; }
+.plain-list.commit-list li { display: block; text-align: left; }
+.ip.share { border-color: var(--accent); font-size: 1.1rem; }
+.ip.share .btn { margin-left: auto; }

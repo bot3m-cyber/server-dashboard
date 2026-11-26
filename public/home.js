@@ -290,8 +290,9 @@ async function loadHome() {
   homeInfo.activity = act?.activity || [];
   homeInfo.overview = ov;
   $('#packName').textContent = headerText(setup);
-  const lan = net?.ips.find((i) => i.likelyLan) || net?.ips[0];
-  homeInfo.addr = lan ? `${lan.address}${net.port === 25565 ? '' : `:${net.port}`}` : null;
+  const share = shareAddress(net);
+  homeInfo.addr = share?.text || null;
+  $('#tileAddrLabel').textContent = share?.domain ? 'Adresse zum Weitergeben' : 'Adresse im WLAN';
   $('#tileAddr').textContent = homeInfo.addr || 'nicht gefunden';
   $('#slpIcon').style.visibility = '';
   $('#slpIcon').src = `/api/server/icon?t=${homeInfo.iconStamp}`;
@@ -317,7 +318,7 @@ $('#heroStop').addEventListener('click', (e) => guarded(e.currentTarget, async (
 $('#heroRestart').addEventListener('click', (e) => guarded(e.currentTarget, async () => { if (await confirmServerAction('restart')) await api('POST', '/api/server/restart'); }));
 $('#btnCopyAddr').addEventListener('click', () => {
   if (!homeInfo.addr) return;
-  navigator.clipboard.writeText(homeInfo.addr).then(() => toast('Adresse kopiert.', 'ok'), () => toast('Kopieren nicht möglich.', 'error'));
+  copyText(homeInfo.addr, 'Adresse kopiert.');
 });
 $('#qBackup').addEventListener('click', (e) => guarded(e.currentTarget, async () => { jobDismissed = null; await api('POST', '/api/backups'); }));
 $('#qMods').addEventListener('click', () => showTab('mods'));

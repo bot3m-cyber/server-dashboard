@@ -23,7 +23,7 @@ function infoAddr(kind) {
 function copyBtn(text) {
   return el('button', {
     class: 'btn small ghost', type: 'button',
-    onclick: () => navigator.clipboard.writeText(text).then(() => toast('Kopiert.', 'ok', 1800), () => toast('Kopieren nicht möglich.', 'error')),
+    onclick: () => copyText(text),
   }, 'Kopieren');
 }
 
@@ -35,20 +35,24 @@ function addrBox(kind) {
     el('span', { class: 'muted small' }, label),
     el('b', { class: 'mono' }, ip),
     withPort ? el('span', { class: 'tag' }, `Port ${a.port}`) : null,
-    copyBtn(withPort ? ip : ip + portTxt));
+    copyBtn(ip));
   if (INFO.net?.hosted) {
     rows.push(row('Adresse deines Servers', kind === 'java' ? a.lan + portTxt : a.lan, kind !== 'java'));
     rows.push(el('div', { class: 'muted small' }, kind === 'java' ? `Java-Edition: Adresse und Port (${a.port}, TCP) gehören zu diesem Server. Jeder Server hat seinen eigenen Port.` : `Bedrock: Adresse und Port ${a.port} (UDP). Jeder Server hat seinen eigenen Port.`));
     return el('div', { class: 'info-box' }, el('h3', {}, 'Deine Adresse'), ...rows);
   }
+  const own = INFO.net?.domain;
+  // Mit eigener Domain zählt sie: zuerst, und die wechselnde öffentliche IP braucht dann niemand
+  if (own) rows.push(row('Über deine Domain', kind === 'java' ? own + portTxt : own, kind !== 'java'));
   if (a.lan) rows.push(row('Im selben WLAN', kind === 'java' ? a.lan + portTxt : a.lan, kind !== 'java'));
-  if (INFO.net?.domain) rows.push(row('Über deine Domain', kind === 'java' ? INFO.net.domain + portTxt : INFO.net.domain, kind !== 'java'));
-  rows.push(a.pub ? row('Über das Internet', kind === 'java' ? a.pub + portTxt : a.pub, kind !== 'java')
-    : el('div', { class: 'info-addr' }, el('span', { class: 'muted small' }, 'Über das Internet'),
-      el('button', {
-        class: 'btn small', type: 'button',
-        onclick: (e) => guarded(e.currentTarget, async () => { INFO.publicIp = (await api('GET', '/api/network/public')).ip; renderInfo(); }),
-      }, 'Öffentliche IP anzeigen')));
+  if (!own) {
+    rows.push(a.pub ? row('Über das Internet', kind === 'java' ? a.pub + portTxt : a.pub, kind !== 'java')
+      : el('div', { class: 'info-addr' }, el('span', { class: 'muted small' }, 'Über das Internet'),
+        el('button', {
+          class: 'btn small', type: 'button',
+          onclick: (ev) => guarded(ev.currentTarget, async () => { INFO.publicIp = (await api('GET', '/api/network/public')).ip; renderInfo(); }),
+        }, 'Öffentliche IP anzeigen')));
+  }
   if (kind !== 'java') {
     rows.push(el('div', { class: 'muted small' }, `Für Bedrock gilt: Port ${a.port} (UDP). Im Router muss UDP ${a.port} freigegeben sein, wenn Freunde von außerhalb kommen.`));
   } else {

@@ -101,6 +101,38 @@ function toast(msg, type = 'info', ms = 5000) {
   setTimeout(() => t.remove(), type === 'error' ? Math.max(ms, 9000) : ms);
 }
 
+/**
+ * Text in die Zwischenablage. Über http:// mit IP oder Domain sperrt der Browser navigator.clipboard,
+ * dann geht es über ein unsichtbares Textfeld. Klappt auch das nicht, wird der Text zum Abschreiben angezeigt.
+ */
+async function copyText(text, done = 'Kopiert.') {
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    ok = await navigator.clipboard.writeText(text).then(() => true, () => false);
+  }
+  if (!ok) {
+    const field = el('textarea', { readonly: true, 'aria-hidden': 'true', style: 'position:fixed;top:0;left:0;opacity:0' });
+    field.value = text;
+    document.body.append(field);
+    const before = document.activeElement;
+    field.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    field.remove();
+    before?.focus?.();
+  }
+  if (ok) toast(done, 'ok', 2000);
+  else window.prompt('Kopieren ist hier gesperrt. Zum Kopieren Strg+C drücken:', text);
+}
+
+/** Die Adresse, die man Freunden gibt: die eingetragene Domain, sonst die Adresse im Heimnetz. */
+function shareAddress(net) {
+  if (!net) return null;
+  const suffix = net.port === 25565 || !net.port ? '' : `:${net.port}`;
+  if (net.domain) return { text: net.domain + suffix, domain: true };
+  const lan = net.ips.find((i) => i.likelyLan) || net.ips[0];
+  return lan ? { text: lan.address + suffix, domain: false } : null;
+}
+
 /** Button sperren, Aktion ausführen, Fehler als Meldung zeigen. */
 async function guarded(btn, fn) {
   if (btn) btn.disabled = true;
@@ -1055,18 +1087,31 @@ async function loadInvite() {
   const box = $('#lanIps');
   const lan = d.ips.filter((i) => !i.tailscale);
   const portSuffix = d.port === 25565 ? '' : `:${d.port}`;
-  box.replaceChildren(...(lan.length ? lan : d.ips).map((i) => el('div', { class: 'ip' },
-    el('b', {}, `${i.address}${portSuffix}`),
-    el('span', { class: 'small muted' }, i.adapter, i.likelyLan ? '' : ' (vermutlich virtueller Adapter)'),
-    el('button', {
-      class: 'btn small ghost',
-      onclick: () => navigator.clipboard.writeText(`${i.address}${portSuffix}`).then(() => toast('Kopiert.', 'ok'), () => toast('Kopieren nicht möglich.', 'error')),
-    }, 'Kopieren'))));
-  if (!d.ips.length) box.replaceChildren(el('div', { class: 'muted' }, 'Keine Netzwerkverbindung gefunden.'));
-  if (d.domain) {
-    const addr = `${d.domain}${portSuffix}`;
-    box.append(el('div', { class: 'ip' }, el('b', {}, addr), el('span', { class: 'small muted' }, 'Deine Domain'),
-      el('button', { class: 'btn small ghost', onclick: () => navigator.clipboard.writeText(addr).then(() => toast('Kopiert.', 'ok'), () => toast('Kopieren nicht möglich.', 'error')) }, 'Kopieren')));
+  const row = (addr, label, primary) => el('div', { class: primary ? 'ip share' : 'ip' },
+    el('b', { 'data-no-i18n': '' }, addr), el('span', { class: 'small muted' }, label),
+    el('button', { class: primary ? 'btn primary' : 'btn small ghost', type: 'button', onclick: () => copyText(addr) }, 'Kopieren'));
+  const local = (lan.length ? lan : d.ips).map((i) => row(`${i.address}${portSuffix}`, `${i.adapter}${i.likelyLan ? '' : ' (vermutlich virtueller Adapter)'}`));
+  const domain = d.domain ? `${d.domain}${portSuffix}` : null;
+
+  // Mit eigener Domain ist sie die Adresse zum Weitergeben, die IP-Adressen stehen eingeklappt darunter
+  if (domain) {
+    box.replaceChildren(row(domain, 'Deine Domain', true),
+      el('details', { class: 'small' }, el('summary', {}, 'Nur im selben Netzwerk: Adresse per IP'), ...local));
+  } else {
+    box.replaceChildren(...local);
+    if (!d.ips.length) box.replaceChildren(el('div', { class: 'muted' }, 'Keine Netzwerkverbindung gefunden.'));
+  }
+  if (!d.hosted) {
+    $('#inviteAddrTitle').textContent = domain ? 'Diese Adresse weitergeben' : 'Im selben WLAN / Heimnetz';
+    $('#inviteAddrText').replaceChildren(
+      domain ? 'Deine Freunde verbinden sich, egal von wo, in Minecraft über ' : 'Freunde im selben Netzwerk verbinden sich in Minecraft über ',
+      el('b', {}, 'Multiplayer → Server hinzufügen'), ' mit dieser Adresse:');
+    $('#localhostHint').hidden = !!domain;
+    $('#publicIpStep').hidden = !!domain;
+    $('#publicIpNote').hidden = !!domain;
+    $('#domainStep').hidden = !domain;
+    if (domain) $('#domainStep').replaceChildren('Deine Freunde verbinden sich mit ', el('b', { class: 'mono', 'data-no-i18n': '' }, domain), ' ',
+      el('button', { class: 'btn small', type: 'button', onclick: () => copyText(domain) }, 'Kopieren'));
   }
   const ts = d.ips.find((i) => i.tailscale);
   if (ts) box.append(el('div', { class: 'small muted' }, `Tailscale-IP: ${ts.address}${portSuffix}`));

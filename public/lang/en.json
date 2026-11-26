@@ -865,7 +865,6 @@
   "Deine Einstellungen, Server und Welten bleiben unverändert.": "Your settings, servers and worlds stay unchanged.",
   "Das Update läuft …": "The update is running …",
   "Impressum und Datenschutz": "Legal notice and privacy",
-  "Die beiden Seiten sind ohne Anmeldung erreichbar und stehen unten auf jeder Seite verlinkt. Als Betreiber erscheint nur ein GitHub-Benutzername, kein Klarname.": "Both pages are reachable without signing in and are linked at the bottom of every page. Only a GitHub username appears as operator, no real name.",
   "Leer lassen für den Standard: {0}": "Leave empty for the default: {0}",
   "Eigene Texte: Lege Dateien gleichen Namens in data/legal/ ab (impressum.de.html, impressum.en.html, datenschutz.de.html, datenschutz.en.html). Sie gehen vor und bleiben bei Updates erhalten. Hinweis: Das sind Vorlagen für ein privates Projekt, keine Rechtsberatung.": "Your own texts: put files of the same name in data/legal/ (impressum.de.html, impressum.en.html, datenschutz.de.html, datenschutz.en.html). They take precedence and are kept across updates. Note: these are templates for a private project, not legal advice.",
   "Neustart und Speicherort": "Restart and storage location",
@@ -1925,6 +1924,14 @@
   "Die Datei unten bei „Hochladen“ hineinziehen und danach aktivieren.": "Drop the file into “Upload” below and then enable it.",
   "Bei Add-ons funktioniert auf diesem Server nur das Aussehen, keine neuen Items, Mobs oder Spielregeln.": "For add-ons only the looks work on this server, no new items, mobs or game rules.",
   "Mit diesem Schlüssel liefert CurseForge keine Bedrock-Inhalte. Nutze den Knopf „Auf CurseForge öffnen“.": "With this key CurseForge returns no Bedrock content. Use the “Open on CurseForge” button.",
-  "Das Update wurde nicht gestartet, nichts wurde verändert: Das Dashboard darf {0} nicht ändern. Bitte auf dem Server ausführen: {1}": "The update was not started, nothing was changed: the dashboard may not modify {0}. Please run on the server: {1}"
+  "Das Update wurde nicht gestartet, nichts wurde verändert: Das Dashboard darf {0} nicht ändern. Bitte auf dem Server ausführen: {1}": "The update was not started, nothing was changed: the dashboard may not modify {0}. Please run on the server: {1}",
+  "Die beiden Seiten sind ohne Anmeldung erreichbar. Im Dashboard findest du sie unter „Einstellungen“ ganz unten. Als Betreiber erscheint nur ein GitHub-Benutzername, kein Klarname.": "Both pages are reachable without signing in. In the dashboard you find them at the very bottom of “Settings”. Only a GitHub username appears as operator, no real name.",
+  "Kopieren ist hier gesperrt. Zum Kopieren Strg+C drücken:": "Copying is blocked here. Press Ctrl+C to copy:",
+  "Nur im selben Netzwerk: Adresse per IP": "Same network only: address by IP",
+  "Diese Adresse weitergeben": "Share this address",
+  "Deine Freunde verbinden sich, egal von wo, in Minecraft über": "Your friends connect from anywhere in Minecraft via",
+  "Deine Freunde verbinden sich mit": "Your friends connect to",
+  "Adresse zum Weitergeben": "Address to share",
+  "Deine Domain · Port {0}": "Your domain · port {0}"
  }
 }

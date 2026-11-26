@@ -1,5 +1,21 @@
 [
  {
+  "version": "1.4.3",
+  "date": "2026-11-26",
+  "de": [
+   "Mit eingetragener Domain ist sie überall die Adresse zum Weitergeben: Übersicht, Freunde einladen, Anleitung, Bedrock und Netzwerk & Betrieb.",
+   "Fehler behoben: Die Kopieren-Knöpfe taten nichts, wenn das Dashboard ohne HTTPS über IP oder Domain geöffnet war.",
+   "Fehler behoben: Das Anleitungs-Fenster kopierte den Port doppelt.",
+   "Update-Karte zeigt die Versionsnummer, die Änderungsliste ist lesbar; veralteter Satz bei Impressum und Datenschutz korrigiert."
+  ],
+  "en": [
+   "With a domain set, it is the address to share everywhere: overview, invite friends, guide, Bedrock and network & operation.",
+   "Fixed: the copy buttons did nothing when the dashboard was opened without HTTPS via IP or domain.",
+   "Fixed: the guide window copied the port twice.",
+   "The update card shows the version number and the change list is readable; outdated sentence about legal notice and privacy corrected."
+  ]
+ },
+ {
   "version": "1.4.2",
   "date": "2026-11-26",
   "de": [

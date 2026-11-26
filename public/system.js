@@ -14,10 +14,6 @@ function sysField(label, input, hint) {
 const sysInput = (v, attrs = {}) => el('input', { type: 'text', value: v ?? '', spellcheck: 'false', autocomplete: 'off', ...attrs });
 const urlLink = (u) => el('a', { href: u, target: '_blank', rel: 'noopener', class: 'mono' }, u);
 
-function copyText(text) {
-  navigator.clipboard.writeText(text).then(() => toast('Kopiert.', 'ok', 1800), () => toast('Kopieren nicht möglich.', 'error'));
-}
-
 async function waitForRestart(newUrlHint) {
   toast('Das Dashboard startet neu … Die Seite lädt gleich von selbst.', 'info', 15000);
   let ok = false;
@@ -54,7 +50,11 @@ function netCard(d) {
     el('input', { type: 'radio', name: 'sysBind', value: v, checked: n.bind === v, disabled: n.envLocked.includes('bind'), onchange: () => { custom.disabled = v !== 'custom'; } }),
     el('span', {}, el('b', {}, t), el('br'), el('span', { class: 'muted small' }, h))));
   custom.disabled = n.bind !== 'custom';
-  const urls = n.urls.map((u) => el('li', {}, el('span', { class: 'muted small' }, `${u.label}: `), urlLink(u.url), el('button', { class: 'btn small ghost', type: 'button', onclick: () => copyText(u.url) }, 'Kopieren')));
+  const list = [...n.urls];
+  if (n.publicDomain && n.bind !== 'local' && !list.some((u) => u.url.includes(n.publicDomain))) list.unshift({ label: 'Deine Domain', url: `http://${n.publicDomain}:${n.port}` });
+  // Mit Domain ist localhost nur noch für diesen Rechner selbst interessant
+  if (n.publicDomain) list.sort((x, y) => Number(x.kind === 'local') - Number(y.kind === 'local'));
+  const urls = list.map((u) => el('li', {}, el('span', { class: 'muted small' }, `${u.label}: `), urlLink(u.url), el('button', { class: 'btn small ghost', type: 'button', onclick: () => copyText(u.url) }, 'Kopieren')));
   return sysCard('Erreichbarkeit',
     el('p', { class: 'muted' }, 'Wo das Dashboard erreichbar ist. Änderungen gelten sofort, deine Minecraft-Server laufen dabei weiter.'),
     locked ? el('div', { class: 'banner info' }, 'Adresse oder Port sind über eine Umgebungsvariable (BIND / PORT) festgelegt und lassen sich hier nicht ändern.') : null,
@@ -287,7 +287,7 @@ function updateCard(d, up) {
   auto.addEventListener('change', () => guarded(null, async () => { await api('POST', '/api/update/settings', { autoCheck: auto.checked }); toast(auto.checked ? 'Tägliche Prüfung eingeschaltet.' : 'Tägliche Prüfung ausgeschaltet.', 'ok'); }));
   const list = up.available
     ? el('details', { open: up.pending.length <= 6 }, el('summary', {}, `${up.pending.length} Änderung${up.pending.length === 1 ? '' : 'en'} ansehen`),
-      el('ul', { class: 'plain-list small' }, ...up.pending.slice(0, 40).map((c) => el('li', {}, el('span', { class: 'muted' }, `${fmtDay(Date.parse(c.date))} · `), c.title))))
+      el('ul', { class: 'plain-list small commit-list' }, ...up.pending.slice(0, 40).map((c) => el('li', {}, el('span', { class: 'muted' }, `${fmtDay(Date.parse(c.date))} · `), c.title))))
     : null;
   const status = up.error
     ? el('div', { class: 'banner warn' }, `Die letzte Prüfung hat nicht geklappt: ${up.error}`)
@@ -295,7 +295,7 @@ function updateCard(d, up) {
       ? el('div', { class: 'banner ok' }, el('b', {}, 'Eine neue Version ist verfügbar.'), up.news?.length ? newsList(up.news) : null, list)
       : el('div', { class: 'banner info' }, up.checkedAt ? `Du hast die neueste Version (geprüft am ${new Date(up.checkedAt).toLocaleString('de-DE')}).` : 'Noch nicht nach Updates gesucht.');
   return sysCard('Updates',
-    el('p', {}, el('b', {}, 'Installiert: '), ver, el('span', { class: 'muted small' }, inst.kind === 'git' ? ' · Git-Ordner' : ' · aus ZIP installiert')),
+    el('p', {}, el('b', {}, 'Installiert: '), APP.semver ? el('b', { 'data-no-i18n': '' }, `v${APP.semver} · `) : null, ver, el('span', { class: 'muted small' }, inst.kind === 'git' ? ' · Git-Ordner' : ' · aus ZIP installiert')),
     status,
     el('div', { class: 'row' },
       el('button', {
@@ -336,7 +336,7 @@ function legalCard(d) {
   const l = d.legal;
   const name = sysInput(l.custom ? l.operator : '', { placeholder: l.defaultOperator || 'GitHub-Benutzername' });
   return sysCard('Impressum und Datenschutz',
-    el('p', { class: 'muted' }, 'Die beiden Seiten sind ohne Anmeldung erreichbar und stehen unten auf jeder Seite verlinkt. Als Betreiber erscheint nur ein GitHub-Benutzername, kein Klarname.'),
+    el('p', { class: 'muted' }, 'Die beiden Seiten sind ohne Anmeldung erreichbar. Im Dashboard findest du sie unter „Einstellungen“ ganz unten. Als Betreiber erscheint nur ein GitHub-Benutzername, kein Klarname.'),
     el('div', { class: 'row' }, sysField('Betreiber (GitHub-Benutzername)', name, `Leer lassen für den Standard: ${l.defaultOperator || '–'}`)),
     el('div', { class: 'row' },
       el('button', {

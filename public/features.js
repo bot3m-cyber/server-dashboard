@@ -146,7 +146,9 @@ async function loadBedrock() {
   $('#bedrockPort').textContent = bport;
   for (const e of $$('.bedrockPort2')) e.textContent = bport;
   const ips = net ? net.ips.filter((i) => !i.tailscale) : [];
-  $('#bedrockAddr').replaceChildren(...ips.map((i) => el('div', { class: 'ip' }, el('b', {}, i.address), el('span', { class: 'small muted' }, `Port ${bport}`))));
+  const bedrockRow = (host, label) => el('div', { class: 'ip' }, el('b', { 'data-no-i18n': '' }, host), el('span', { class: 'small muted' }, label ? `${label} · Port ${bport}` : `Port ${bport}`),
+    el('button', { class: 'btn small ghost', type: 'button', onclick: () => copyText(host) }, 'Kopieren'));
+  $('#bedrockAddr').replaceChildren(...(net?.domain ? [bedrockRow(net.domain, 'Deine Domain')] : ips.map((i) => bedrockRow(i.address))));
 }
 $('#btnBedrockInstall').addEventListener('click', (e) => guarded(e.currentTarget, async () => { jobDismissed = null; await api('POST', '/api/bedrock/install'); }));
 $('#btnBedrockAuth').addEventListener('click', (e) => guarded(e.currentTarget, async () => {
@@ -219,7 +221,7 @@ function paletteActions() {
     { icon: '↻', label: 'Server neu starten', ok: st === 'läuft', run: async () => { if (await confirmServerAction('restart')) await api('POST', '/api/server/restart'); } },
     { icon: '💾', label: 'Welt sichern', ok: true, run: async () => { jobDismissed = null; await api('POST', '/api/backups'); } },
     { icon: '✨', label: 'Mods verbessern (Client-Mods abschalten)', ok: true, run: () => { showTab('mods'); setTimeout(() => $('#btnImprove').click(), 400); } },
-    { icon: '📋', label: 'Server-Adresse kopieren', ok: !!homeInfo.addr, run: () => navigator.clipboard.writeText(homeInfo.addr).then(() => toast('Adresse kopiert.', 'ok')) },
+    { icon: '📋', label: 'Server-Adresse kopieren', ok: !!homeInfo.addr, run: () => copyText(homeInfo.addr, 'Adresse kopiert.') },
     { icon: 'ℹ', label: 'Info: Freund verbindet sich mit PC (Java)', ok: true, run: () => openInfo('java') },
     { icon: 'ℹ', label: 'Info: Freunde verbinden sich mit Bedrock (Handy, Switch, Xbox, PlayStation)', ok: true, run: () => openInfo('bedrock') },
   ];
