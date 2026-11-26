@@ -993,6 +993,11 @@ app.post('/api/packs/upload', async (req, res, next) => {
     next(e);
   }
 });
+// Im Mehrbenutzer-Modus sucht nur der Administrator: der Schlüssel ist seiner und darf nicht weitergegeben werden
+app.get('/api/packs/curseforge', api(async (req) => {
+  if (HOSTED && req.user.role !== 'admin') throw new UserError('Dafür brauchst du Administrator-Rechte.', 403);
+  return curseforge.searchBedrock(req.query.q, { kind: String(req.query.kind || ''), offset: req.query.offset });
+}));
 app.get('/api/packs/search', api(async (req) => resourcepacks.search(req.query.q, { offset: req.query.offset, sort: String(req.query.sort || ''), allVersions: req.query.all === '1' })));
 app.post('/api/packs/install', api(async (req) => {
   const id = String(req.body?.id || '');

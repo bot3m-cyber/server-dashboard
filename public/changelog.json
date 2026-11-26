@@ -1,5 +1,19 @@
 [
  {
+  "version": "1.4.0",
+  "date": "2026-11-26",
+  "de": [
+   "Bedrock-Packs von CurseForge: Suche auf der CurseForge-Seite; mit eigenem API-Schlüssel auch direkt in der Pack-Verwaltung. Herunterladen auf CurseForge, dann hochladen.",
+   "Das Update prüft vorher die Schreibrechte und nennt bei Problemen den passenden Befehl.",
+   "update.sh gibt nach einem Lauf mit sudo die Dateirechte an den bisherigen Besitzer zurück."
+  ],
+  "en": [
+   "Bedrock packs from CurseForge: search on the CurseForge site; with your own API key also right in the pack manager. Download on CurseForge, then upload.",
+   "The update checks write permissions first and shows the matching command if something is wrong.",
+   "update.sh hands file ownership back to the previous owner after running with sudo."
+  ]
+ },
+ {
   "version": "1.3.0",
   "date": "2026-11-26",
   "de": [

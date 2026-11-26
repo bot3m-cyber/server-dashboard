@@ -194,6 +194,89 @@ function searchCard(s) {
   return PACKSEARCH.card;
 }
 
+// ---------------------------------------------------------------- Bedrock-Packs von CurseForge
+// Ohne Schlüssel: Link zur Suche auf der CurseForge-Seite. Mit eigenem Schlüssel: zusätzlich Suche hier.
+// Heruntergeladen wird immer auf CurseForge selbst, die Datei kommt dann unten ins Upload-Feld.
+const cfWebUrl = (q, kind) => `https://www.curseforge.com/minecraft-bedrock/search?class=${kind}&page=1&pageSize=20&sortBy=relevancy&search=${encodeURIComponent(q.trim())}`;
+const CFUI = { card: null };
+
+function curseforgeCard() {
+  if (CFUI.card) return CFUI.card;
+  let hasKey = false;
+  let offset = 0;
+  let token = 0;
+  const input = el('input', { type: 'search', placeholder: 'Bedrock-Packs suchen …', maxlength: '100', 'aria-label': 'Bedrock-Packs suchen' });
+  const kind = el('select', { 'aria-label': 'Art' }, el('option', { value: 'texture-packs' }, 'Texture-Packs'), el('option', { value: 'addons' }, 'Add-ons'));
+  const web = el('a', { class: 'btn', target: '_blank', rel: 'noopener' }, 'Auf CurseForge öffnen ↗');
+  const find = el('button', { class: 'btn primary', type: 'submit', hidden: true }, 'Hier suchen');
+  const list = el('ul', { class: 'pack-hits' });
+  const count = el('p', { class: 'muted small' });
+  const more = el('button', { class: 'btn small', type: 'button', hidden: true, onclick: () => run(false) }, 'Mehr anzeigen');
+  const keyBox = el('div', {});
+  const sync = () => { web.href = cfWebUrl(input.value, kind.value); };
+  input.addEventListener('input', sync);
+  kind.addEventListener('change', () => { sync(); if (hasKey && list.children.length) run(true); });
+  sync();
+
+  const hit = (h) => el('li', { class: 'pack-hit' },
+    h.icon ? el('img', { src: h.icon, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : el('span', { class: 'noicon', 'aria-hidden': 'true' }),
+    el('div', { class: 'pack-text', 'data-no-i18n': '' }, el('b', {}, h.title), el('div', { class: 'muted small' }, h.description), el('div', { class: 'muted small' }, h.author)),
+    h.url ? el('a', { class: 'btn small', href: h.url, target: '_blank', rel: 'noopener' }, 'Auf CurseForge laden ↗') : null);
+
+  async function run(reset) {
+    const mine = ++token;
+    if (reset) { offset = 0; list.replaceChildren(el('li', { class: 'muted' }, 'Suche …')); count.textContent = ''; }
+    more.disabled = true;
+    try {
+      const r = await api('GET', `/api/packs/curseforge?q=${encodeURIComponent(input.value.trim())}&kind=${kind.value}&offset=${offset}`);
+      if (mine !== token) return;
+      if (reset) list.replaceChildren(...(r.results.length ? r.results.map(hit) : [el('li', { class: 'muted' }, 'Nichts gefunden.')]));
+      else list.append(...r.results.map(hit));
+      offset += r.results.length;
+      more.hidden = offset >= r.total || !r.results.length;
+      count.textContent = r.total ? `${Intl.NumberFormat('de-DE').format(r.total)} Treffer (CurseForge)` : '';
+    } catch (e) {
+      if (mine === token) { list.replaceChildren(el('li', { style: 'color:var(--error)' }, e.message)); more.hidden = true; }
+    } finally {
+      more.disabled = false;
+    }
+  }
+
+  const saveKey = (value) => api('POST', '/api/curseforge/key', { key: value }).then(refreshKey);
+
+  function renderKey() {
+    find.hidden = !hasKey;
+    if (hasKey) {
+      keyBox.replaceChildren(el('p', { class: 'muted small' }, 'Dein CurseForge-Schlüssel ist gespeichert (nur auf diesem Rechner). ',
+        el('button', { class: 'btn small ghost', type: 'button', onclick: (e) => guarded(e.currentTarget, async () => { list.replaceChildren(); count.textContent = ''; more.hidden = true; await saveKey(''); }) }, 'Schlüssel entfernen')));
+      return;
+    }
+    const field = el('input', { type: 'password', placeholder: 'CurseForge-API-Schlüssel', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'CurseForge-API-Schlüssel' });
+    keyBox.replaceChildren(
+      el('p', { class: 'muted small' }, 'Mit deinem eigenen, kostenlosen API-Schlüssel kannst du auch direkt hier suchen. Den Schlüssel gibt es bei ',
+        el('a', { href: 'https://console.curseforge.com/', target: '_blank', rel: 'noopener' }, 'console.curseforge.com'),
+        '. Er wird nur auf diesem Rechner gespeichert (Ordner data) und nie zu GitHub oder in die Cloud übertragen.'),
+      el('div', { class: 'row' }, field, el('button', { class: 'btn', type: 'button', onclick: (e) => guarded(e.currentTarget, async () => { await saveKey(field.value); toast('Schlüssel gespeichert.', 'ok'); }) }, 'Schlüssel speichern')));
+  }
+
+  async function refreshKey() {
+    hasKey = !!(await api('GET', '/api/curseforge')).hasKey;
+    renderKey();
+  }
+
+  const form = el('form', { class: 'pack-search cf', onsubmit: (e) => { e.preventDefault(); if (hasKey) run(true); else window.open(web.href, '_blank', 'noopener'); } }, input, kind, find);
+  CFUI.card = el('div', { class: 'card' },
+    el('h2', {}, 'Bedrock-Packs von CurseForge'),
+    el('ol', { class: 'muted small' },
+      el('li', {}, 'Pack suchen und auf der CurseForge-Seite öffnen.'),
+      el('li', {}, 'Dort die .mcpack- oder .mcaddon-Datei herunterladen.'),
+      el('li', {}, 'Die Datei unten bei „Hochladen“ hineinziehen und danach aktivieren.')),
+    el('p', { class: 'muted small' }, 'Bei Add-ons funktioniert auf diesem Server nur das Aussehen, keine neuen Items, Mobs oder Spielregeln.'),
+    form, el('div', { class: 'row' }, web), keyBox, list, count, more);
+  refreshKey().catch((e) => keyBox.replaceChildren(el('p', { class: 'muted small' }, e.message)));
+  return CFUI.card;
+}
+
 function renderPacks(s) {
   const g = s.geyser;
   const group = (edition, kind) => s.packs.filter((p) => p.kind === kind && (!edition || p.edition === edition));
@@ -209,6 +292,7 @@ function renderPacks(s) {
     s.support.bedrock && !g.installed ? el('div', { class: 'banner info' }, 'Für Bedrock-Spieler muss Geyser installiert sein (Reiter „Bedrock“).') : null,
     ...s.notes.map((n) => el('div', { class: 'banner info' }, n)),
     searchCard(s),
+    s.support.bedrock ? curseforgeCard() : null,
     uploadCard(s),
     packList('Java-Packs', 'Oben hat Vorrang. Mehrere aktive Packs werden zu einem Download zusammengeführt.', group('java', 'resources'), s, 'Noch keine Java-Packs.'),
     packList('Bedrock-Packs', 'Für Handy, Konsole, Switch und Windows-App über Geyser. Oben hat Vorrang. Mehrere aktive Packs werden zu einem zusammengeführt.', group('bedrock', 'resources'), s, 'Noch keine Bedrock-Packs.'),

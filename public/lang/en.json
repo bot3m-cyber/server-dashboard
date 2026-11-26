@@ -1905,6 +1905,26 @@
   "Modrinth bietet für dieses Pack keine passende ZIP-Datei an.": "Modrinth offers no suitable ZIP file for this pack.",
   "Das ist kein Resource Pack.": "This is not a resource pack.",
   "Hinweis: Für Minecraft {0} gibt es keine eigene Version. Die neueste wurde geladen.": "Note: there is no version for Minecraft {0}. The newest one was downloaded.",
-  "Fertig. Jetzt in der Liste aktivieren.": "Done. Now enable it in the list."
+  "Fertig. Jetzt in der Liste aktivieren.": "Done. Now enable it in the list.",
+  "Bedrock-Packs suchen …": "Search Bedrock packs …",
+  "Bedrock-Packs suchen": "Search Bedrock packs",
+  "Art": "Type",
+  "Texture-Packs": "Texture packs",
+  "Auf CurseForge öffnen ↗": "Open on CurseForge ↗",
+  "Hier suchen": "Search here",
+  "Auf CurseForge laden ↗": "Get it on CurseForge ↗",
+  "{0} Treffer (CurseForge)": "{0} results (CurseForge)",
+  "Dein CurseForge-Schlüssel ist gespeichert (nur auf diesem Rechner).": "Your CurseForge key is stored (on this computer only).",
+  "Schlüssel entfernen": "Remove key",
+  "Mit deinem eigenen, kostenlosen API-Schlüssel kannst du auch direkt hier suchen. Den Schlüssel gibt es bei": "With your own free API key you can also search right here. You get the key at",
+  ". Er wird nur auf diesem Rechner gespeichert (Ordner data) und nie zu GitHub oder in die Cloud übertragen.": ". It is stored only on this computer (data folder) and never sent to GitHub or the cloud.",
+  "Schlüssel speichern": "Save key",
+  "Bedrock-Packs von CurseForge": "Bedrock packs from CurseForge",
+  "Pack suchen und auf der CurseForge-Seite öffnen.": "Search for a pack and open it on the CurseForge site.",
+  "Dort die .mcpack- oder .mcaddon-Datei herunterladen.": "Download the .mcpack or .mcaddon file there.",
+  "Die Datei unten bei „Hochladen“ hineinziehen und danach aktivieren.": "Drop the file into “Upload” below and then enable it.",
+  "Bei Add-ons funktioniert auf diesem Server nur das Aussehen, keine neuen Items, Mobs oder Spielregeln.": "For add-ons only the looks work on this server, no new items, mobs or game rules.",
+  "Mit diesem Schlüssel liefert CurseForge keine Bedrock-Inhalte. Nutze den Knopf „Auf CurseForge öffnen“.": "With this key CurseForge returns no Bedrock content. Use the “Open on CurseForge” button.",
+  "Das Update wurde nicht gestartet, nichts wurde verändert: Das Dashboard darf {0} nicht ändern. Bitte auf dem Server ausführen: {1}": "The update was not started, nothing was changed: the dashboard may not modify {0}. Please run on the server: {1}"
  }
 }

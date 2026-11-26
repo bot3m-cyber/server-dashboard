@@ -5,8 +5,17 @@
 # Deine Einstellungen (data/), Server (server/, servers/) und node_modules bleiben unberührt.
 # Eigene Quelle: UPDATE_URL=https://github.com/<name>/<repo>/archive/refs/heads/main.zip ./update.sh
 
+restore_owner() {
+  if [ "$(id -u)" -eq 0 ] && [ -n "${OWNER:-}" ] && [ "${OWNER%%:*}" != "root" ]; then
+    chown -R "$OWNER" . && echo "Rechte wieder an $OWNER übergeben."
+  fi
+}
+
 main() {
   cd "$(dirname "$0")" || exit 1
+  # Besitzer merken: läuft das Skript mit sudo, gehörten ersetzte Dateien sonst root und das Web-Update dürfte sie nicht mehr ändern
+  OWNER="$(stat -c '%U:%G' . 2>/dev/null)"
+  trap restore_owner EXIT
   local URL="${UPDATE_URL:-https://github.com/bot3m-cyber/server-dashboard/archive/refs/heads/main.zip}"
 
   if [ -d .git ] && command -v git >/dev/null 2>&1; then
@@ -16,7 +25,7 @@ main() {
     echo "Kein Git-Ordner (ZIP-Installation): lade die neueste Version von GitHub ..."
     local tmp
     tmp="$(mktemp -d)" || return 1
-    trap 'rm -rf "$tmp"' EXIT
+    trap 'rm -rf "$tmp"; restore_owner' EXIT
     if command -v curl >/dev/null 2>&1; then
       curl -fsSL "$URL" -o "$tmp/new.zip" || { echo "Download fehlgeschlagen. Internetverbindung prüfen."; return 1; }
     elif command -v wget >/dev/null 2>&1; then

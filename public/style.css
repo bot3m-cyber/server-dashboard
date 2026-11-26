@@ -50,7 +50,7 @@ p { margin: 6px 0; }
   padding: 10px 20px; background: #12161b; border-bottom: 1px solid var(--border);
 }
 body.light-theme .topbar { background: #ffffff; }
-body.light-theme input[type=text], body.light-theme input[type=number], body.light-theme input[type=search], body.light-theme select, body.light-theme textarea { background: #fff; }
+body.light-theme input[type=text], body.light-theme input[type=number], body.light-theme input[type=search], body.light-theme input[type=password], body.light-theme select, body.light-theme textarea { background: #fff; }
 body.light-theme .btn:hover:not(:disabled) { background: #e7eee9; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .logo { width: 30px; height: 30px; border-radius: 7px; flex: none;
@@ -95,8 +95,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 12px 20px 60px; }
 /* ---------- Formulare */
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
 .row.space { justify-content: space-between; }
-.row > input[type=text], .row > input[type=search] { flex: 1 1 260px; }
-input[type=text], input[type=number], input[type=search], select, textarea {
+.row > input[type=text], .row > input[type=search], .row > input[type=password] { flex: 1 1 260px; }
+input[type=text], input[type=number], input[type=search], input[type=password], select, textarea {
   background: #0d1014; color: var(--text); border: 1px solid var(--border); border-radius: 7px;
   padding: 8px 10px; font: inherit; min-width: 0;
 }
@@ -507,7 +507,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .tabs button.active { color: var(--accent); border-bottom-color: var(--accent); background: linear-gradient(to bottom, rgb(var(--accent-rgb) / .12), transparent); }
 .logo { box-shadow: 0 0 16px rgb(var(--accent-rgb) / .42); filter: hue-rotate(var(--art-hue, 0deg)) saturate(1.18); }
 a, .link, .crumb, .linkbtn { color: var(--accent); }
-input[type=text], input[type=number], input[type=search], select, textarea { background: color-mix(in srgb, var(--bg) 78%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 17%, var(--border)); }
+input[type=text], input[type=number], input[type=search], input[type=password], select, textarea { background: color-mix(in srgb, var(--bg) 78%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 17%, var(--border)); }
 input:hover, select:hover, textarea:hover { border-color: color-mix(in srgb, var(--accent) 56%, var(--border)); }
 .btn { background: color-mix(in srgb, var(--panel-2) 90%, var(--accent)); border-color: color-mix(in srgb, var(--accent) 22%, var(--border)); transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; }
 .btn:hover:not(:disabled) { border-color: var(--accent); background: color-mix(in srgb, var(--panel-2) 74%, var(--accent)); box-shadow: 0 5px 15px rgb(var(--accent-rgb) / .14); transform: translateY(-1px); }
@@ -806,3 +806,5 @@ html.i18n-loading body { visibility: hidden; }
 .pack-hit img, .pack-hit .noicon { width: 56px; height: 56px; border-radius: 10px; flex: none; background: var(--panel-2); }
 .pack-hit .pack-text a { color: inherit; }
 @media (max-width: 640px) { .pack-search { grid-template-columns: 1fr 1fr; } .pack-search input[type=search] { grid-column: 1 / -1; } .pack-hit { flex-wrap: wrap; } }
+.pack-search.cf { grid-template-columns: 1fr auto auto; }
+.pack-hits .btn { text-decoration: none; }
