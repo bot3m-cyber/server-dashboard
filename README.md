@@ -82,6 +82,10 @@ Der Schalter steht im Reiter **Bedrock**. Leben, Hunger und Sättigung berechnet
 
 **Noch auf echter Hardware zu prüfen:** Nintendo Switch über BedrockConnect (Pack-Download, Pflicht-Abfrage, Heilung).
 
+## Leistung
+
+Die Seite **Leistung** zeigt TPS, Prozessorlast, Arbeitsspeicher und Spieler der letzten Stunde, 24 Stunden oder 7 Tage und vergleicht die Server miteinander. Gemessen wird alle 30 Sekunden, solange ein Server läuft; die Werte liegen in `data/metrics/` und werden nach 7 Tagen verworfen.
+
 ## Was ist neu?
 
 Die Neuerungen je Version stehen unten in der Anleitung des Dashboards („Was ist neu?“, auch per Klick auf die Versionsnummer) und in `public/changelog.json`. Jede Veröffentlichung auf GitHub bekommt eine neue Versionsnummer und dort einen Eintrag.

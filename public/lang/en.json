@@ -1951,6 +1951,27 @@
   "Ausgewählter Server": "Selected server",
   "Zu diesem Server wechseln": "Switch to this server",
   "{0} / {1} Spieler": "{0} / {1} players",
-  "{0} Spieler": "{0} players"
+  "{0} Spieler": "{0} players",
+  "Leistung": "Performance",
+  "Wie gut läuft der Server, jetzt und über die Zeit? Der Verlauf reicht 7 Tage zurück.": "How well is the server running, now and over time? The history goes back 7 days.",
+  "7 Tage": "7 days",
+  "Prozessor": "CPU",
+  "Anteil des Servers an allen Kernen": "Server share of all cores",
+  "Gesamter Java-Prozess": "Whole Java process",
+  "Gleichzeitig online": "Online at the same time",
+  "Messwert": "Value",
+  "Jetzt": "Now",
+  "Mittel": "Average",
+  "Tiefstwert": "Lowest",
+  "Höchstwert": "Highest",
+  "jetzt": "now",
+  "Server lief nicht": "Server was not running",
+  "Es ist noch kein Server angelegt.": "No server has been created yet.",
+  "Für diesen Server gibt es in diesem Zeitraum noch keine Messwerte. Aufgezeichnet wird alle 30 Sekunden, solange er läuft.": "There are no measurements for this server in this period yet. Values are recorded every 30 seconds while it is running.",
+  "Server vergleichen": "Compare servers",
+  "Keine Messwerte in diesem Zeitraum.": "No measurements in this period.",
+  "Verlauf und Vergleich ansehen →": "View history and comparison →",
+  "Häufige Befehle": "Common commands",
+  "Info-Leiste ein- oder ausblenden": "Show or hide the info bar"
  }
 }

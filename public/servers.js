@@ -205,8 +205,6 @@ function applyKind(s) {
     if (count) h.firstChild.textContent = `${label.trim()} `;
     else h.textContent = label;
   }
-  $('#qMods').innerHTML = `<svg class="action-icon" aria-hidden="true"><use href="assets/icons.svg#mods"></use></svg> ${plugins ? 'Plugin' : 'Mod'} hinzufügen`;
-  $('#qMods').hidden = none;
   $('#cardUpdates').hidden = none;
   $('#cardImprove').hidden = plugins || none;
   $('#cardExclude').hidden = plugins || none;

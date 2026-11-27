@@ -838,3 +838,34 @@ html.i18n-loading body { visibility: hidden; }
 .srv-text { display: flex; flex-direction: column; min-width: 0; }
 .srv-text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (min-width: 960px) { .tabs .server-switch { flex: none; } }
+
+/* Info-Leiste ausblendbar (nur dort sichtbar, wo es sie gibt) */
+.rail-toggle { display: none; }
+@media (min-width: 1240px) {
+  .rail-toggle { display: inline-block; }
+  .rail-toggle[aria-pressed="false"] { opacity: .6; }
+  body.rail-off .rail { display: none; }
+  body.rail-off main, body.rail-off #jobPanel, body.rail-off #connLost, body.rail-off .site-footer { margin-right: 24px; }
+}
+
+/* Seite „Leistung“ */
+.perf-link { margin: 4px 0 0; font-size: .9rem; }
+.perf-link a { color: var(--accent); }
+.perf-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.perf-filters .btn[aria-pressed="true"] { border-color: var(--accent); background: rgb(var(--accent-rgb) / .14); color: var(--accent); }
+.perf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+.perf-grid .card { margin: 0; min-width: 0; }
+.perf-grid h3 { margin: 0; font-size: 1rem; }
+.perf-grid p { margin: 2px 0 6px; }
+.perf-sub { margin: 26px 0 4px; font-size: 1.15rem; }
+.perf-chart { position: relative; }
+.perf-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.perf-chart .grid { stroke: var(--border); stroke-width: 1; }
+.perf-chart .axis { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.perf-chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.perf-chart .area { fill: var(--accent); opacity: .1; }
+.perf-chart .single { fill: var(--accent); }
+.perf-chart .cross { stroke: var(--muted); stroke-width: 1; }
+.perf-chart .dot { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
+.perf-tip { position: absolute; top: 0; pointer-events: none; background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px; padding: 3px 8px; font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#perfBody .table-wrap { overflow-x: auto; margin-top: 12px; }

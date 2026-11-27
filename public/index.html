@@ -24,6 +24,7 @@
       <button id="btnStart" class="btn primary">Start</button>
       <button id="btnStop" class="btn">Stopp</button>
       <button id="btnRestart" class="btn">Neustart</button>
+      <button id="btnRail" class="btn rail-toggle" type="button" aria-pressed="true" title="Info-Leiste ein- oder ausblenden">Info-Leiste</button>
     </div>
   </header>
 
@@ -44,6 +45,7 @@
     <button data-tab="setup"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#setup"/></svg> Einrichtung</button>
     <button data-tab="auto"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#auto"/></svg> Automatik</button>
     <button data-tab="console"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#console"/></svg> Server &amp; Konsole</button>
+    <button data-tab="performance"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#chart"/></svg> Leistung</button>
     <button data-tab="files"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#files"/></svg> Dateien</button>
     <button data-tab="backups"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#backups"/></svg> Backups</button>
     <button data-tab="cloud" class="local-only"><svg class="ni" aria-hidden="true"><use href="assets/icons.svg#cloud"/></svg> Cloud</button>
@@ -84,10 +86,6 @@
           </div>
         </div>
         <button id="heroBtn" class="btn hero-btn">▶ SERVER STARTEN</button>
-        <div class="hero-secondary" id="heroSecondary" hidden>
-          <button id="heroStop" class="btn">■ Stoppen</button>
-          <button id="heroRestart" class="btn">↻ Neustart</button>
-        </div>
       </div>
 
       <div class="tiles">
@@ -99,12 +97,7 @@
           <svg class="spark" id="sparkPlayers" viewBox="0 0 120 32" preserveAspectRatio="none"></svg><div class="small muted" id="tilePlayerNames"></div></div>
       </div>
 
-      <div class="quick">
-        <button class="btn" id="qBackup"><svg class="action-icon" aria-hidden="true"><use href="assets/icons.svg#save"/></svg> Welt sichern</button>
-        <button class="btn" id="qMods"><svg class="action-icon" aria-hidden="true"><use href="assets/icons.svg#mods"/></svg> Mod hinzufügen</button>
-        <button class="btn" id="qConsole"><svg class="action-icon" aria-hidden="true"><use href="assets/icons.svg#console"/></svg> Konsole öffnen</button>
-        <button class="btn" id="qInvite"><svg class="action-icon" aria-hidden="true"><use href="assets/icons.svg#players"/></svg> Freunde einladen</button>
-      </div>
+      <p class="perf-link"><a href="#performance" data-goto="performance">Verlauf und Vergleich ansehen →</a></p>
 
       <div class="home-grid">
         <div class="col">
@@ -131,15 +124,6 @@
           </div>
         </div>
         <div class="col">
-          <div class="card term-card">
-            <h2>Terminal <span class="live-dot" title="Live"></span></h2>
-            <div id="miniConsole" class="log mini-console"></div>
-            <form id="miniCmdForm" class="row cmd">
-              <input id="miniCmd" type="text" autocomplete="off" spellcheck="false" placeholder="Befehl eingeben …">
-              <button class="btn primary" type="submit">Senden</button>
-            </form>
-            <div class="chips-row" id="cmdChips"></div>
-          </div>
           <div class="card">
             <h2>Schnellaktionen</h2>
             <div class="qa-grid" id="quickActions"></div>
@@ -497,6 +481,7 @@
           <input id="cmdInput" type="text" autocomplete="off" spellcheck="false" placeholder="Befehl eingeben, z. B. say Hallo oder list">
           <button class="btn primary" type="submit">Senden</button>
         </form>
+        <div class="chips-row" id="cmdChips" aria-label="Häufige Befehle"></div>
         <p class="muted small">Tipp: Pfeiltasten ↑/↓ holen frühere Befehle zurück. Den Server immer über „Stopp“ beenden, damit die Welt gespeichert wird.</p>
       </div>
       <div class="card">
@@ -938,6 +923,7 @@
   <script src="system.js"></script>
   <script src="packs.js"></script>
   <script src="serverstatus.js"></script>
+  <script src="performance.js"></script>
   <script src="servericon.js"></script>
 </body>
 </html>

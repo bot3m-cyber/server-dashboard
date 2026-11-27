@@ -644,7 +644,6 @@ function appendLines(lines) {
   if (typeof recentLines !== 'undefined') {
     recentLines.push(...lines);
     if (recentLines.length > 60) recentLines.splice(0, recentLines.length - 60);
-    renderMini();
   }
   while (consoleEl.childElementCount > 3000) consoleEl.firstElementChild.remove();
   scrollConsole(false);

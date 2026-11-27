@@ -88,28 +88,11 @@ function spark(svg, data, max) {
 
 const isRunning = () => state.server.state === 'läuft';
 
-// ---------------------------------------------------------------- Terminal im Mini-Format
-
-function renderMini() {
-  if (state.tab !== 'home') return;
-  const box = $('#miniConsole');
-  const stick = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
-  box.replaceChildren(...recentLines.slice(-40).map((l) => el('div', { class: lineClass(l) }, l)));
-  if (stick) box.scrollTop = box.scrollHeight;
-}
-
-$('#miniCmdForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const input = $('#miniCmd');
-  const cmd = input.value.trim();
-  if (!cmd) return;
-  input.value = '';
-  guarded(null, () => api('POST', '/api/server/command', { command: cmd }));
-});
+// ---------------------------------------------------------------- Häufige Befehle (auf der Konsolen-Seite)
 
 const CHIPS = ['list', 'neoforge tps', 'time query daytime', 'seed', 'gamerule keepInventory true', 'difficulty normal'];
 $('#cmdChips').replaceChildren(...CHIPS.map((c) => el('button', {
-  class: 'chip', type: 'button', onclick: () => { $('#miniCmd').value = c; $('#miniCmd').focus(); },
+  class: 'chip', type: 'button', onclick: () => { $('#cmdInput').value = c; $('#cmdInput').focus(); },
 }, c)));
 
 // ---------------------------------------------------------------- Schnellaktionen
@@ -222,19 +205,15 @@ function updateHome() {
       : s.state === 'aus' ? 'Bereit zum Starten'
         : s.state === 'startet' ? 'Ein großes Modpack braucht dafür 1 bis 3 Minuten'
           : running ? 'Spieler können sich jetzt verbinden' : 'Die Welt wird gespeichert';
-  btn.hidden = running;
-  $('#heroSecondary').hidden = !running;
+  // Gestartet und gestoppt wird oben rechts; der große Knopf führt nur noch zu einer offenen Einrichtung
+  btn.hidden = setupDone;
   btn.className = `btn hero-btn${setupDone ? '' : ' setup'}`;
   if (!setupDone) { btn.textContent = '⚙ EINRICHTUNG FORTSETZEN'; btn.disabled = false; }
   else if (s.state === 'aus') { btn.textContent = crashed ? '▶ ERNEUT STARTEN' : '▶ SERVER STARTEN'; btn.disabled = !!state.job?.running; }
   else { btn.textContent = s.state === 'startet' ? 'Startet …' : 'Stoppt …'; btn.disabled = true; }
-  $('#heroStop').disabled = s.state === 'stoppt';
-  $('#heroRestart').disabled = !!state.job?.running || s.state === 'stoppt';
 
   for (const b of $$('.qa')) b.disabled = !running;
   $('#sayForm').querySelectorAll('input,button').forEach((x) => { x.disabled = !running; });
-  $('#miniCmd').disabled = s.state === 'aus';
-  $('#miniCmdForm button').disabled = s.state === 'aus';
 
   const pl = s.players || [];
   $('#tilePlayers').textContent = running ? `${pl.length}${s.maxPlayers ? ` / ${s.maxPlayers}` : ''}` : '–';
@@ -296,7 +275,6 @@ async function loadHome() {
   $('#tileAddr').textContent = homeInfo.addr || 'nicht gefunden';
   $('#slpIcon').style.visibility = '';
   $('#slpIcon').src = `/api/server/icon?t=${homeInfo.iconStamp}`;
-  renderMini();
   renderFeed();
   renderWorldInfo();
   updateHome();
@@ -314,14 +292,9 @@ $('#heroBtn').addEventListener('click', (e) => guarded(e.currentTarget, async ()
   await api('POST', '/api/server/start');
   hideCrash();
 }));
-$('#heroStop').addEventListener('click', (e) => guarded(e.currentTarget, async () => { if (await confirmServerAction('stop')) await api('POST', '/api/server/stop'); }));
-$('#heroRestart').addEventListener('click', (e) => guarded(e.currentTarget, async () => { if (await confirmServerAction('restart')) await api('POST', '/api/server/restart'); }));
 $('#btnCopyAddr').addEventListener('click', () => {
   if (!homeInfo.addr) return;
   copyText(homeInfo.addr, 'Adresse kopiert.');
 });
-$('#qBackup').addEventListener('click', (e) => guarded(e.currentTarget, async () => { jobDismissed = null; await api('POST', '/api/backups'); }));
-$('#qMods').addEventListener('click', () => showTab('mods'));
-$('#qConsole').addEventListener('click', () => showTab('console'));
-$('#qInvite').addEventListener('click', () => showTab('invite'));
+
 setInterval(tickHome, 1000);

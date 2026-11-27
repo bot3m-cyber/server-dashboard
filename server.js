@@ -58,6 +58,7 @@ const legal = require('./lib/legal');
 const servericons = require('./lib/servericons');
 const resourcepacks = require('./lib/resourcepacks');
 const healthregen = require('./lib/healthregen');
+const metrics = require('./lib/metrics');
 
 const HOSTED = hosted.enabled();
 const PORT = netconf.get().port; // Standard 3000, einstellbar im Reiter „Netzwerk & Betrieb“ (oder per Umgebungsvariable PORT)
@@ -762,6 +763,16 @@ app.get('/api/servers/status', api(async (req) => {
   return { hosted: HOSTED, servers: list };
 }));
 
+// Verlauf der Leistung aller eigenen Server (Reiter „Leistung“)
+app.get('/api/metrics', api(async (req) => {
+  const range = metrics.RANGES[req.query.range] ? String(req.query.range) : '24h';
+  return {
+    range,
+    selected: HOSTED ? ctx.id() : config.activeId(),
+    servers: config.listFor(req.user || null).map((p) => ({ id: p.id, name: p.name, limitGb: p.xmxGb || null, ...metrics.query(p.id, range) })),
+  };
+}));
+
 app.post('/api/servers/activate', api(async (req) => {
   const id = String(req.body?.id || '');
   const p = config.list().find((s) => s.id === id);
@@ -1230,6 +1241,7 @@ listeners.start(app).then(() => {
   certs.startRenewal((m) => console.log(`[HTTPS] ${m}`));
   autoStartServers().catch((e) => console.error('Autostart:', e.message));
   require('./lib/updater').startScheduler((m) => console.log(m));
+  metrics.start();
   if (process.argv.includes('--open') && !HOSTED) openBrowser(`http://localhost:${PORT}`);
 }).catch((e) => {
   if (e.code === 'EADDRINUSE') {

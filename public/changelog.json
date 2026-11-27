@@ -1,5 +1,19 @@
 [
  {
+  "version": "1.6.0",
+  "date": "2026-11-27",
+  "de": [
+   "Neue Seite „Leistung“: Verläufe für TPS, Prozessor, Arbeitsspeicher und Spieler (1 Stunde, 24 Stunden, 7 Tage) und Vergleich der Server.",
+   "Übersicht aufgeräumt: ohne zweiten Start-Knopf, doppelte Schnellzugriffe und Terminal; die häufigen Befehle stehen jetzt bei der Konsole.",
+   "Die Info-Leiste rechts lässt sich ein- und ausblenden."
+  ],
+  "en": [
+   "New “Performance” page: history of TPS, CPU, memory and players (1 hour, 24 hours, 7 days) and a server comparison.",
+   "Tidier overview: no second start button, duplicate quick links or terminal; the common commands are now on the console page.",
+   "The info bar on the right can be shown or hidden."
+  ]
+ },
+ {
   "version": "1.5.1",
   "date": "2026-11-26",
   "de": [

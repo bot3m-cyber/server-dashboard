@@ -103,3 +103,14 @@ setTimeout(async () => {
   } catch { /* egal */ }
   renderRail();
 }, 1500);
+
+// Info-Leiste ein- oder ausblenden (wird auf diesem Gerät gemerkt)
+(function railToggle() {
+  const btn = $('#btnRail');
+  const KEY = 'srvdash-rail-off';
+  let off = false;
+  try { off = localStorage.getItem(KEY) === '1'; } catch { /* ohne Speicher bleibt sie sichtbar */ }
+  const apply = () => { document.body.classList.toggle('rail-off', off); btn.setAttribute('aria-pressed', String(!off)); if (!off) { RAIL.sig = ''; renderRail(); } };
+  btn.addEventListener('click', () => { off = !off; try { localStorage.setItem(KEY, off ? '1' : '0'); } catch { /* egal */ } apply(); });
+  apply();
+}());
