@@ -261,7 +261,7 @@ function curseforgeCard() {
     }
     const field = el('input', { type: 'password', placeholder: 'CurseForge-API-Schlüssel', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'CurseForge-API-Schlüssel' });
     keyBox.replaceChildren(
-      el('p', { class: 'muted small' }, 'Mit deinem eigenen, kostenlosen API-Schlüssel kannst du auch direkt hier suchen. Den Schlüssel gibt es bei ',
+      el('p', { class: 'muted small' }, 'Mit deinem eigenen, kostenlosen API-Schlüssel kannst du auch direkt hier suchen, sofern CurseForge ihn für Bedrock freigibt. Den Schlüssel gibt es bei ',
         el('a', { href: 'https://console.curseforge.com/', target: '_blank', rel: 'noopener' }, 'console.curseforge.com'),
         '. Er wird nur auf diesem Rechner gespeichert (Ordner data) und nie zu GitHub oder in die Cloud übertragen.'),
       el('div', { class: 'row' }, field, el('button', { class: 'btn', type: 'button', onclick: (e) => guarded(e.currentTarget, async () => { await saveKey(field.value); toast('Schlüssel gespeichert.', 'ok'); }) }, 'Schlüssel speichern')));

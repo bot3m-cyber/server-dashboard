@@ -1,5 +1,15 @@
 [
  {
+  "version": "1.6.1",
+  "date": "2026-11-27",
+  "de": [
+   "Fehler behoben: Die CurseForge-Suche meldete „Schlüssel abgelehnt“, obwohl der Schlüssel gültig war und nur die Bedrock-Suche nicht freigegeben ist."
+  ],
+  "en": [
+   "Fixed: the CurseForge search said the key was rejected although it was valid and only Bedrock search is not enabled for it."
+  ]
+ },
+ {
   "version": "1.6.0",
   "date": "2026-11-27",
   "de": [
