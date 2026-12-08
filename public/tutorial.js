@@ -49,6 +49,16 @@ function confirmDialog(title, body, okLabel, opts = {}) {
   });
 }
 
+/** Sofort beenden: bewusst immer mit Rückfrage, ohne „Nicht mehr fragen“. */
+function confirmForceStop() {
+  const players = state.server?.players || [];
+  const body = el('div', {},
+    players.length ? el('div', { class: 'banner warn' }, el('b', {}, 'Es sind Spieler online.'), ' Sie werden sofort getrennt.') : null,
+    el('p', {}, 'Der Server wird sofort abgebrochen, ohne zu warten und ohne zu speichern. Was seit dem letzten automatischen Speichern gebaut oder gesammelt wurde, kann verloren gehen. Im schlimmsten Fall wird die Welt beschädigt.'),
+    el('p', { class: 'muted' }, 'Nimm das nur, wenn „Stopp“ nicht mehr hilft. Eine Sicherung der Welt vorher ist ratsam.'));
+  return confirmDialog('Server sofort beenden?', body, 'Ja, sofort beenden');
+}
+
 const SKIP_EMPTY_KEY = 'srvdash-skip-confirm-empty';
 
 /** Sicherheitsabfrage vor „Stoppen“ und „Neustart“ eines Minecraft-Servers. */

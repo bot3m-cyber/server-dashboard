@@ -1973,5 +1973,16 @@
   "Verlauf und Vergleich ansehen →": "View history and comparison →",
   "Häufige Befehle": "Common commands",
   "Info-Leiste ein- oder ausblenden": "Show or hide the info bar"
- }
+ },
+  "Sofort beenden": "Stop now",
+  "Beendet den Server sofort, ohne die Welt zu speichern": "Stops the server immediately without saving the world",
+  "Reagiert der Server gar nicht mehr?": "Server not responding at all?",
+  "Server sofort beenden (ohne Speichern)": "Stop server immediately (without saving)",
+  "Server sofort beenden?": "Stop server immediately?",
+  "Ja, sofort beenden": "Yes, stop now",
+  "Es sind Spieler online.": "Players are online.",
+  " Sie werden sofort getrennt.": " They will be disconnected immediately.",
+  "Der Server wird sofort abgebrochen, ohne zu warten und ohne zu speichern. Was seit dem letzten automatischen Speichern gebaut oder gesammelt wurde, kann verloren gehen. Im schlimmsten Fall wird die Welt beschädigt.": "The server is aborted immediately, without waiting and without saving. Anything built or collected since the last automatic save may be lost. In the worst case the world is damaged.",
+  "Nimm das nur, wenn „Stopp“ nicht mehr hilft. Eine Sicherung der Welt vorher ist ratsam.": "Only use this if “Stop” no longer helps. Backing up the world first is advisable.",
+  "Server wird sofort beendet (ohne Speichern) …": "Server is being stopped immediately (without saving) …"
 }

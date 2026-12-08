@@ -502,6 +502,7 @@ app.post('/api/excludes/apply', api(async () => {
 app.get('/api/server', api(async () => ({ ...mc.info(), setupComplete: setup.status().complete })));
 app.post('/api/server/start', api(async () => { jobs.assertIdle(); await mc.start(); }));
 app.post('/api/server/stop', api(async () => { mc.stop(); }));
+app.post('/api/server/force-stop', api(async () => { mc.forceStop(); }));
 app.post('/api/server/restart', api(async () => { jobs.assertIdle(); await mc.restart(); }));
 app.post('/api/server/command', api(async (req) => {
   const cmd = req.body?.command;

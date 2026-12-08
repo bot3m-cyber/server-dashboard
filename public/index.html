@@ -23,6 +23,7 @@
       <span id="statusPill" class="pill off" role="status">Aus</span>
       <button id="btnStart" class="btn primary">Start</button>
       <button id="btnStop" class="btn">Stopp</button>
+      <button id="btnKill" class="btn danger" hidden title="Beendet den Server sofort, ohne die Welt zu speichern">Sofort beenden</button>
       <button id="btnRestart" class="btn">Neustart</button>
       <button id="btnRail" class="btn rail-toggle" type="button" aria-pressed="true" title="Info-Leiste ein- oder ausblenden">Info-Leiste</button>
     </div>
@@ -483,6 +484,7 @@
         </form>
         <div class="chips-row" id="cmdChips" aria-label="Häufige Befehle"></div>
         <p class="muted small">Tipp: Pfeiltasten ↑/↓ holen frühere Befehle zurück. Den Server immer über „Stopp“ beenden, damit die Welt gespeichert wird.</p>
+        <p class="muted small">Reagiert der Server gar nicht mehr? <button id="btnKillConsole" class="btn small danger" type="button">Server sofort beenden (ohne Speichern)</button></p>
       </div>
       <div class="card">
         <h2>Letzter Crash-Report</h2>

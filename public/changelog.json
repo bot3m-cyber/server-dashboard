@@ -1,5 +1,27 @@
 [
  {
+  "version": "1.7.0",
+  "date": "2026-12-08",
+  "de": [
+   "Neu: „Sofort beenden“ bricht den Server ohne Warten und ohne Speichern ab. Zu finden unter „Server & Konsole“ und in der Kopfzeile, solange der Server beim Stoppen hängt, sowie im Befehlsfeld (Strg + K). Es kommt immer eine Rückfrage.",
+   "Sicherheit: Mitgelieferte Bibliotheken (Webserver, HTTPS-Zertifikate und weitere) auf den neuesten Stand gebracht."
+  ],
+  "en": [
+   "New: “Stop now” aborts the server without waiting and without saving. Find it under “Server & console”, in the header while the server hangs while stopping, and in the command palette (Ctrl + K). It always asks first.",
+   "Security: bundled libraries (web server, HTTPS certificates and others) updated to the latest versions."
+  ]
+ },
+ {
+  "version": "1.6.2",
+  "date": "2026-12-07",
+  "de": [
+   "Sicherheit: Mitgelieferte Bibliotheken (Webserver, HTTPS-Zertifikate und weitere) auf den neuesten Stand gebracht."
+  ],
+  "en": [
+   "Security: bundled libraries (web server, HTTPS certificates and others) updated to the latest versions."
+  ]
+ },
+ {
   "version": "1.6.1",
   "date": "2026-11-27",
   "de": [

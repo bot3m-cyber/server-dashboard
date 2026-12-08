@@ -298,6 +298,8 @@ function updateControls() {
   $('#btnStart').title = setupIncomplete ? 'Erst die Einrichtung abschließen' : '';
   $('#btnStop').disabled = st === 'aus' || st === 'stoppt';
   $('#btnRestart').disabled = st !== 'läuft' || jobRunning;
+  $('#btnKill').hidden = st !== 'stoppt';
+  $('#btnKillConsole').disabled = st === 'aus';
   $('#cmdInput').disabled = st === 'aus';
   if (typeof updateHome === 'function') updateHome();
 }
@@ -308,6 +310,9 @@ $('#btnStart').addEventListener('click', (e) => guarded(e.currentTarget, async (
   showTab('console');
 }));
 $('#btnStop').addEventListener('click', (e) => guarded(e.currentTarget, async () => { if (await confirmServerAction('stop')) await api('POST', '/api/server/stop'); }));
+const forceStopServer = async () => { if (await confirmForceStop()) await api('POST', '/api/server/force-stop'); };
+$('#btnKill').addEventListener('click', (e) => guarded(e.currentTarget, forceStopServer));
+$('#btnKillConsole').addEventListener('click', (e) => guarded(e.currentTarget, forceStopServer));
 $('#btnRestart').addEventListener('click', (e) => guarded(e.currentTarget, async () => { if (await confirmServerAction('restart')) await api('POST', '/api/server/restart'); }));
 
 // ====================================================================== Live-Verbindung (SSE)

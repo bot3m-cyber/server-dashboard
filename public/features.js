@@ -218,6 +218,7 @@ function paletteActions() {
   const acts = [
     { icon: '▶', label: 'Server starten', ok: st === 'aus', run: () => api('POST', '/api/server/start') },
     { icon: '■', label: 'Server stoppen', ok: st === 'läuft' || st === 'startet', run: async () => { if (await confirmServerAction('stop')) await api('POST', '/api/server/stop'); } },
+    { icon: '⚠', label: 'Server sofort beenden (ohne Speichern)', ok: st !== 'aus', run: async () => { if (await confirmForceStop()) await api('POST', '/api/server/force-stop'); } },
     { icon: '↻', label: 'Server neu starten', ok: st === 'läuft', run: async () => { if (await confirmServerAction('restart')) await api('POST', '/api/server/restart'); } },
     { icon: '💾', label: 'Welt sichern', ok: true, run: async () => { jobDismissed = null; await api('POST', '/api/backups'); } },
     { icon: '✨', label: 'Mods verbessern (Client-Mods abschalten)', ok: true, run: () => { showTab('mods'); setTimeout(() => $('#btnImprove').click(), 400); } },
