@@ -127,7 +127,8 @@ async function copyText(text, done = 'Kopiert.') {
 /** Die Adresse, die man Freunden gibt: die eingetragene Domain, sonst die Adresse im Heimnetz. */
 function shareAddress(net) {
   if (!net) return null;
-  const suffix = net.port === 25565 || !net.port ? '' : `:${net.port}`;
+  const port = net.sharePort || net.port;
+  const suffix = port === 25565 || !port ? '' : `:${port}`;
   if (net.domain) return { text: net.domain + suffix, domain: true };
   const lan = net.ips.find((i) => i.likelyLan) || net.ips[0];
   return lan ? { text: lan.address + suffix, domain: false } : null;
@@ -1091,7 +1092,8 @@ async function loadInvite() {
   const d = await api('GET', '/api/network');
   const box = $('#lanIps');
   const lan = d.ips.filter((i) => !i.tailscale);
-  const portSuffix = d.port === 25565 ? '' : `:${d.port}`;
+  const shownPort = d.sharePort || d.port;
+  const portSuffix = shownPort === 25565 ? '' : `:${shownPort}`;
   const row = (addr, label, primary) => el('div', { class: primary ? 'ip share' : 'ip' },
     el('b', { 'data-no-i18n': '' }, addr), el('span', { class: 'small muted' }, label),
     el('button', { class: primary ? 'btn primary' : 'btn small ghost', type: 'button', onclick: () => copyText(addr) }, 'Kopieren'));

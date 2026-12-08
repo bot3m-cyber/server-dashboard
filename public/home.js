@@ -292,6 +292,31 @@ $('#heroBtn').addEventListener('click', (e) => guarded(e.currentTarget, async ()
   await api('POST', '/api/server/start');
   hideCrash();
 }));
+/** Dialog: Adresse und Port ändern, die Freunden angezeigt werden. Leer lassen = automatisch. */
+async function editShareAddress() {
+  const net = await api('GET', '/api/network');
+  const host = el('input', { type: 'text', value: net.shareHost || '', placeholder: net.autoDomain || 'z. B. server.meine-domain.de', spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Adresse' });
+  const port = el('input', { type: 'text', inputmode: 'numeric', value: net.sharePort ? String(net.sharePort) : '', placeholder: String(net.port), 'aria-label': 'Port', style: 'max-width:120px' });
+  const hint = el('p', { class: 'muted small' }, 'Das ändert nur, was Freunden angezeigt wird (Übersicht, „Freunde einladen“, Einladungstexte). Der Server selbst läuft unverändert auf Port ', el('b', { 'data-no-i18n': '' }, String(net.port)), '. Der Port dafür steht in den Server-Einstellungen.');
+  const body = el('div', { style: 'display:grid;gap:12px' },
+    el('label', { style: 'display:grid;gap:4px' }, 'Adresse (Domain oder IP)', host),
+    el('label', { style: 'display:grid;gap:4px;justify-items:start' }, 'Port, den Freunde eintippen', port),
+    el('p', { class: 'muted small' }, 'Port nur ausfüllen, wenn er vom Server-Port abweicht, zum Beispiel wegen einer anderen Portfreigabe im Router. Beide Felder leer lassen = automatisch.'),
+    hint);
+  const save = async (h, p) => {
+    await api('POST', '/api/network/share', { host: h, port: p });
+    toast('Adresse gespeichert.', 'ok');
+    if (typeof loaders[state.tab] === 'function') await loaders[state.tab]();
+    if (state.tab !== 'home') loadHome().catch(() => {});
+  };
+  openDialog('Adresse für Freunde ändern', body, [
+    { label: 'Abbrechen' },
+    { label: 'Automatisch', onclick: () => save('', '').then(() => false).catch((e) => { toast(e.message, 'error'); return true; }) },
+    { label: 'Speichern', primary: true, onclick: () => save(host.value, port.value).then(() => false).catch((e) => { toast(e.message, 'error'); return true; }) },
+  ]);
+}
+$('#btnEditAddr').addEventListener('click', () => editShareAddress().catch((e) => toast(e.message, 'error')));
+$('#btnEditAddrInvite').addEventListener('click', () => editShareAddress().catch((e) => toast(e.message, 'error')));
 $('#btnCopyAddr').addEventListener('click', () => {
   if (!homeInfo.addr) return;
   copyText(homeInfo.addr, 'Adresse kopiert.');

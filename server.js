@@ -696,7 +696,30 @@ app.post('/api/players/:list', api(async (req) => {
 app.get('/api/network', api(async () => {
   const cfg = config.get();
   if (HOSTED) return { ips: [{ address: hosted.publicHost(), adapter: 'Adresse dieser Seite', likelyLan: true }], port: cfg.port, bedrockPort: cfg.bedrockPort, publicHost: hosted.publicHost(), hosted: true };
-  return { ips: network.localIps(), port: Number(properties.get('server-port', '25565')) || 25565, domain: netconf.get().publicDomain || (netconf.get().https.enabled && netconf.get().https.domain) || null };
+  const nc = netconf.get();
+  return {
+    ips: network.localIps(), port: Number(properties.get('server-port', '25565')) || 25565,
+    domain: cfg.shareHost || nc.publicDomain || (nc.https.enabled && nc.https.domain) || null,
+    sharePort: cfg.sharePort || null, shareHost: cfg.shareHost || '', autoDomain: nc.publicDomain || (nc.https.enabled && nc.https.domain) || null,
+  };
+}));
+// Adresse und Port ändern, die Freunden angezeigt werden (nur Anzeige und Einladungstexte, am Server selbst ändert sich nichts)
+app.post('/api/network/share', api(async (req) => {
+  if (HOSTED) throw new UserError('Im Mehrbenutzer-Modus stellt der Besitzer die Adresse unter „Netzwerk & Betrieb“ ein.', 400);
+  let host = String(req.body?.host ?? '').trim().toLowerCase().replace(/^[a-z]+:[/][/]/, '').split('/')[0];
+  let port = String(req.body?.port ?? '').trim();
+  const m = host.match(/^(.*):(\d{1,5})$/); // „adresse:port“ in ein Feld getippt
+  if (m) { host = m[1]; if (!port) port = m[2]; }
+  const ipv4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)([.](25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+  const name = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?[.])+[a-z]{2,63}$/;
+  if (host && !ipv4.test(host) && !name.test(host)) throw new UserError('Bitte eine gültige Adresse eintragen, z. B. server.meine-domain.de oder eine IP-Adresse (ohne http:// und ohne Pfad).');
+  let sharePort = null;
+  if (port) {
+    sharePort = Number(port);
+    if (!/^\d{1,5}$/.test(port) || sharePort < 1 || sharePort > 65535) throw new UserError('Der Port muss eine Zahl zwischen 1 und 65535 sein.');
+  }
+  config.update({ shareHost: host, sharePort });
+  return { shareHost: host, sharePort };
 }));
 app.get('/api/network/public', api(async () => (HOSTED ? { ip: hosted.publicHost() } : { ip: await network.publicIp() })));
 

@@ -1,5 +1,15 @@
 [
  {
+  "version": "1.8.0",
+  "date": "2026-12-08",
+  "de": [
+   "Die Adresse für Freunde lässt sich ändern: „Ändern“ neben der Adresse in der Übersicht und „Adresse ändern“ bei „Freunde einladen“. Domain oder IP und, falls nötig, ein anderer Port, je Server. Leer lassen heißt automatisch."
+  ],
+  "en": [
+   "The address shown to friends can be changed: “Change” next to the address on the overview and “Change address” under “Invite friends”. Domain or IP and, if needed, a different port, per server. Leaving it empty means automatic."
+  ]
+ },
+ {
   "version": "1.7.0",
   "date": "2026-12-08",
   "de": [

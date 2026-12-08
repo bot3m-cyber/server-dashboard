@@ -113,7 +113,7 @@
               <button class="btn small" id="btnIconChange" type="button"><svg class="action-icon" aria-hidden="true"><use href="assets/icons.svg#image"/></svg> Server-Icon ändern</button>
               <span class="muted small">zehn fertige Icons oder eigenes PNG</span>
             </div>
-            <div class="addr-row"><span class="muted small" id="tileAddrLabel">Adresse im WLAN</span><b class="mono" id="tileAddr">–</b><button class="btn small ghost" id="btnCopyAddr">Kopieren</button></div>
+            <div class="addr-row"><span class="muted small" id="tileAddrLabel">Adresse im WLAN</span><b class="mono" id="tileAddr">–</b><button class="btn small ghost" id="btnCopyAddr">Kopieren</button><button class="btn small ghost" id="btnEditAddr" type="button">Ändern</button></div>
           </div>
           <div class="card">
             <h2>Spieler online <span id="homePlayerCount" class="muted small"></span></h2>
@@ -788,6 +788,7 @@
         <h2 id="inviteAddrTitle">Im selben WLAN / Heimnetz</h2>
         <p id="inviteAddrText">Freunde im selben Netzwerk verbinden sich in Minecraft über <b>Multiplayer → Server hinzufügen</b> mit dieser Adresse:</p>
         <div id="lanIps" class="ip-list"></div>
+        <div class="row local-only"><button class="btn small" id="btnEditAddrInvite" type="button">Adresse ändern</button><span class="muted small">Falls Freunde eine andere Adresse oder einen anderen Port eintippen sollen.</span></div>
         <p class="muted small local-only" id="localhostHint">Du selbst kannst dich auf diesem PC einfach mit <code>localhost</code> verbinden.</p>
       </div>
       <div class="card local-only">
